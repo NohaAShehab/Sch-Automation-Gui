@@ -1,0 +1,15 @@
+{
+  "budget": {
+    "Total": "0",
+    "Current": "0",
+    "Remaining": "0"
+  },
+  "courses": [],
+  "events": [],
+  "selection": {
+    "program": "Professional Training Program",
+    "intake": "Intake 47",
+    "branch": "Mansoura",
+    "track": "AI and Machine Learning - Ai"
+  }
+}

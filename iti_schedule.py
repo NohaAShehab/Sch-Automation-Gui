@@ -231,6 +231,28 @@ def set_type(page, typ):
         wait_postback(page, 2000)
 
 
+def ensure_schedule_type(page, typ):
+    """Select Lecture or Lab when the track radios are on the page."""
+    if page is None:
+        return
+    if page.query_selector("input[name='ctl00$ContentPlaceHolder1$RadioButtonListCourslist']"):
+        set_type(page, typ)
+
+
+def session_form_kind(page):
+    """Return 'lab' or 'lecture' from the open Session window, if it is loaded."""
+    if page is None:
+        return None
+    form = page.query_selector("#divSession")
+    if not form:
+        return None
+    if form.query_selector("select[id*='LabTime']"):
+        return "lab"
+    if form.query_selector("select[id*='LectTime']"):
+        return "lecture"
+    return None
+
+
 def course_list(page):
     return page.eval_on_selector_all(
         "#external-events div.external-event", "els => els.map(e => [e.id, e.innerText.trim()])")
@@ -302,7 +324,15 @@ def move_session(page, session_id, type_id, day):
 
 
 def same_day(ev, day):
-    return str(ev.get("SessionDate", "")).startswith(day.isoformat())
+    value = str(ev.get("SessionDate") or "")
+    if value.startswith(day.isoformat()):
+        return True
+    for fmt in ("%d/%m/%Y", "%m/%d/%Y", "%d-%m-%Y"):
+        try:
+            return dt.datetime.strptime(value[:10], fmt).date() == day
+        except ValueError:
+            pass
+    return False
 
 
 def drop_course(page, course_id, day):
@@ -402,6 +432,25 @@ def open_session(page, session_id, day, *, read_only=False):
         "#ContentPlaceHolder1_AddSession21_lblDate") else ""
     if title and day.strftime("%d/%m/%Y") not in title:
         log(f"    note: the Session window shows '{title}' (expected {day:%d/%m/%Y})")
+
+
+def ensure_session_form(page, session_id, row, *, read_only=False):
+    """Reopen the session if ITI loaded the lecture form for a lab, or the reverse."""
+    if page is None:
+        return
+    kind = session_form_kind(page)
+    if kind == row["type"]:
+        return
+    opened = kind or "unavailable"
+    log(f"    note: ITI opened the {opened} form; reopening session {session_id} as {row['type']}")
+    close_dialog(page)
+    ensure_schedule_type(page, row["type"])
+    open_session(page, session_id, row["date"], read_only=read_only)
+    kind = session_form_kind(page)
+    if kind != row["type"]:
+        raise ScheduleError(
+            f"ITI opened the {kind or 'unavailable'} session form instead of the {row['type']} form."
+        )
 
 
 class MissingOption(RuntimeError):
@@ -580,8 +629,20 @@ def check_instructor_messages(page, instructors, dialog_conflicts=()):
 
 def fill_and_save(page, row, dialog_conflicts=()):
     slot_text = SLOT_TEXT[row["slot"]]
+    kind = session_form_kind(page)
+    if kind and kind != row["type"]:
+        raise ScheduleError(
+            f"ITI opened the {kind} session form instead of the {row['type']} form. "
+            "Check the session type in ITI and try again."
+        )
     if row["type"] == "lecture":
         set_checkbox(page, P + "CheckBoxlectureOnline", row["online"])   # first: it reloads the form
+        kind = session_form_kind(page)
+        if kind and kind != row["type"]:
+            raise ScheduleError(
+                f"ITI opened the {kind} session form instead of the {row['type']} form. "
+                "Check the session type in ITI and try again."
+            )
         select_by_text(page, P + "ddlLectTime", [slot_text])
         select_by_text(page, P + "ddlLecInstructor", row["instructors"])
         check_instructor_messages(page, row["instructors"], dialog_conflicts)
@@ -589,6 +650,12 @@ def fill_and_save(page, row, dialog_conflicts=()):
         save = P + "btnSaveLec"
     else:
         set_checkbox(page, P + "CheckBoxlapOnline", row["online"])       # first: it reloads the form
+        kind = session_form_kind(page)
+        if kind and kind != row["type"]:
+            raise ScheduleError(
+                f"ITI opened the {kind} session form instead of the {row['type']} form. "
+                "Check the session type in ITI and try again."
+            )
         select_by_text(page, P + "ddlLabTime", [slot_text])
         inst_sel = "#divSession select[id*='Instructor']"
         try:
@@ -656,54 +723,130 @@ def assign_instructor(page, instructor, course, program):
     return "added"
 
 
-def same_course(event, row):
-    if norm(event.get("TypeName")) != row["type"]:
-        return False
+def event_slot(event):
+    raw = event.get("timeID")
+    if raw not in (None, "", 0, "0"):
+        return str(raw)
+    hour = re.match(r"\s*(\d{1,2})", str(event.get("SessionTime") or ""))
+    if hour and int(hour.group(1)) in SLOTS:
+        return str(SLOTS[int(hour.group(1))])
+    return ""
+
+
+def course_matches(event, row):
     course_id = row.get("course_id")
-    if course_id and event.get("TrackManualID"):
+    if course_id and event.get("TrackManualID") not in (None, ""):
         return str(event["TrackManualID"]) == str(course_id)
-    return bool(row["course"]) and strip_code(event.get("title")) == strip_code(row["course"])
+    wanted = strip_code(row.get("course_name") or row.get("course"))
+    title = strip_code(event.get("title"))
+    return bool(wanted) and (title == wanted or title.endswith(" " + wanted))
+
+
+def type_matches(event, row):
+    kind = norm(event.get("TypeName"))
+    if not kind or kind == row["type"]:
+        return True
+    # Lecture and Lab stay distinct. Other ITI labels, such as Soft Skills, still belong to the course.
+    return kind not in ("lecture", "lab")
+
+
+def same_course(event, row):
+    return type_matches(event, row) and course_matches(event, row)
 
 
 def matches_slot(event, row):
-    return same_day(event, row["date"]) and str(event.get("timeID")) == str(row["slot"])
+    return same_day(event, row["date"]) and event_slot(event) == str(row["slot"])
+
+
+def sessions_in_slot(events, row):
+    return [event for event in events if matches_slot(event, row) and same_course(event, row)]
+
+
+def instructor_busy(events, row, ignore_id=None):
+    for event in events:
+        if not matches_slot(event, row) or str(event.get("id")) == str(ignore_id or ""):
+            continue
+        booked = {norm(name) for name in re.split(r"[,;\n|]", event.get("InstructorName") or "")}
+        for instructor in row["instructors"]:
+            if norm(instructor) in booked:
+                course = event.get("title") or "another session"
+                return f"{instructor} is already scheduled for {course} at this time."
+    return ""
+
+
+def assert_slot_free(page, row, ignore_id=None):
+    """Re-read the day before creating or moving a session."""
+    latest = feed(page, row["date"])
+    taken = [event for event in sessions_in_slot(latest, row)
+             if str(event.get("id")) != str(ignore_id or "")]
+    if taken:
+        ids = ", ".join(str(event.get("id")) for event in taken if event.get("id"))
+        raise ScheduleError(
+            f"{row.get('course_name') or row['course']} is already in this time slot"
+            + (f" (session {ids})" if ids else "")
+            + ". Nothing was added. Verify the existing session instead of submitting again."
+        )
+    busy = instructor_busy(latest, row, ignore_id)
+    if busy:
+        raise InstructorConflict(busy)
+    return latest
+
+
+def _read_open_session_form(page, session_id, row):
+    data = page.eval_on_selector("#divSession", """(form, prefix) => {
+        const field = name => form.querySelector(prefix + name);
+        const lab = !!field('ddlLabTime');
+        const time = field(lab ? 'ddlLabTime' : 'ddlLectTime');
+        const online = field(lab ? 'CheckBoxlapOnline' : 'CheckBoxlectureOnline');
+        const selected = selector => {
+            const lists = [...form.querySelectorAll(selector)];
+            if (!lists.length) return null;
+            return lists.flatMap(list => [...list.selectedOptions])
+                .filter(o => o.value && o.value !== '0' && o.value !== '-1')
+                .map(o => o.text.trim()).filter(Boolean);
+        };
+        return {
+            id: field('hfSessionID')?.value, date: field('lblDate')?.textContent.trim(),
+            type: lab ? 'lab' : 'lecture', slot: time?.value, online: online?.checked,
+            instructors: selected(lab ? 'select[id*="LabInstructor"]' : prefix + 'ddlLecInstructor'),
+            rooms: selected(lab ? 'select[id*="LabRoom"]' : prefix + 'ddlLecRoom')
+        };
+    }""", P)
+    expected = {"id": session_id, "date": row["date"].strftime("%d/%m/%Y"),
+                "type": row["type"], "slot": row["slot"]}
+    for field, value in expected.items():
+        if str(data.get(field)) != str(value):
+            raise ScheduleError(f"ITI returned a different {field} for session {session_id}: "
+                                f"{data.get(field) or 'blank'} instead of {value}.")
+    if (data.get("online") is None or data.get("instructors") is None
+            or (row["room"] and data.get("rooms") is None)):
+        raise ScheduleError("ITI didn’t show all the requested fields. Check this session in ITI.")
+    return data
 
 
 def read_session_details(page, session_id, row):
     """Read the saved selections, not the calendar's abbreviated InstructorName."""
     stage = "open the session"
     try:
-        open_session(page, session_id, row["date"], read_only=True)
-        stage = "read the saved fields"
-        data = page.eval_on_selector("#divSession", """(form, prefix) => {
-            const field = name => form.querySelector(prefix + name);
-            const lab = !!field('ddlLabTime');
-            const time = field(lab ? 'ddlLabTime' : 'ddlLectTime');
-            const online = field(lab ? 'CheckBoxlapOnline' : 'CheckBoxlectureOnline');
-            const selected = selector => {
-                const lists = [...form.querySelectorAll(selector)];
-                if (!lists.length) return null;
-                return lists.flatMap(list => [...list.selectedOptions])
-                    .filter(o => o.value && o.value !== '0' && o.value !== '-1')
-                    .map(o => o.text.trim()).filter(Boolean);
-            };
-            return {
-                id: field('hfSessionID')?.value, date: field('lblDate')?.textContent.trim(),
-                type: lab ? 'lab' : 'lecture', slot: time?.value, online: online?.checked,
-                instructors: selected(lab ? 'select[id*="LabInstructor"]' : prefix + 'ddlLecInstructor'),
-                rooms: selected(lab ? 'select[id*="LabRoom"]' : prefix + 'ddlLecRoom')
-            };
-        }""", P)
-        expected = {"id": session_id, "date": row["date"].strftime("%d/%m/%Y"),
-                    "type": row["type"], "slot": row["slot"]}
-        for field, value in expected.items():
-            if str(data.get(field)) != str(value):
-                raise ScheduleError(f"ITI returned a different {field} for session {session_id}: "
-                                    f"{data.get(field) or 'blank'} instead of {value}.")
-        if (data.get("online") is None or data.get("instructors") is None
-                or (row["room"] and data.get("rooms") is None)):
-            raise ScheduleError("ITI didn’t show all the requested fields. Check this session in ITI.")
-        return data
+        last_error = None
+        for attempt in range(2):
+            try:
+                if attempt:
+                    log(f"   Retrying the saved details for session {session_id}…")
+                    close_dialog(page)
+                ensure_schedule_type(page, row["type"])
+                open_session(page, session_id, row["date"], read_only=True)
+                ensure_session_form(page, session_id, row, read_only=True)
+                stage = "read the saved fields"
+                return _read_open_session_form(page, session_id, row)
+            except SessionDisappeared:
+                raise
+            except (BrowserError, RuntimeError) as exc:
+                last_error = exc
+                if attempt == 0:
+                    continue
+                raise
+        raise last_error
     except BrowserError as exc:
         log(f"   Session {session_id}: {str(exc).splitlines()[0]}")
         raise ScheduleError(f"Couldn’t {stage} for session {session_id}. See Activity for details.") from exc
@@ -741,7 +884,16 @@ def _compare_session(row, details):
 
 def _verify_row(page, row, sessions):
     matches = [e for e in sessions if matches_slot(e, row) and same_course(e, row)]
+    if not matches and row.get("saved_id"):
+        matches = [e for e in sessions if str(e.get("id")) == str(row["saved_id"])]
+        if matches:
+            log(f"   Submitted session {row['saved_id']} was found by ID after the calendar filters missed it.")
     if not matches:
+        if row.get("saved_id"):
+            return "CHECK", "Calendar not confirmed", (
+                f"Session {row['saved_id']} was submitted, but ITI did not show it in this slot. "
+                "Check the session in ITI before submitting again."
+            ), str(row["saved_id"])
         return "MISSING", "No session", f"No {row['type']} for this course at the scheduled date and time.", ""
     # ITI can repeat a session in the calendar. Never combine distinct sessions.
     ids = {str(e.get("id")) for e in matches}
@@ -776,6 +928,7 @@ def verify(page, rows, should_stop=None):
         if should_stop and should_stop():
             break  # Return completed comparisons before the runner handles the stop.
         log(f"Verifying row {r['line']}: {r['course']} ({r['type']})…")
+        ensure_schedule_type(page, r["type"])
         result, actual, differences, session_id = _verify_row(page, r, sessions)
         if session_id:
             presence = "In ITI" if r.get("saved_id") else "Already in ITI"
@@ -821,9 +974,12 @@ def plan_track(page, rows):
                 else:
                     log(f"Row {r['line']}: no unique ITI session ID. Keeping existing sessions.")
             elif empty_today:
+                empty_today.sort(key=lambda e: (0 if norm(e.get("TypeName")) == typ else 1,
+                                                e.get("SessionNo") or 0))
                 r["fill_id"] = empty_today[0]["id"]
             elif empty:  # an unassigned session sits on another day -> move it here
-                empty.sort(key=lambda e: e.get("SessionNo") or 0)
+                empty.sort(key=lambda e: (0 if norm(e.get("TypeName")) == typ else 1,
+                                          e.get("SessionNo") or 0))
                 r["fill_id"] = empty[0]["id"]
                 r["move_from"] = str(empty[0].get("SessionDate", ""))[:10]
             elif not c:
@@ -879,49 +1035,82 @@ def dump(page, r, tag="failed"):
         pass
 
 
+def wrong_session_form(error):
+    return isinstance(error, ScheduleError) and "session form instead of" in str(error)
+
+
+def create_session(page, r):
+    """Drop the course on the target day and return the new empty session ID."""
+    latest = assert_slot_free(page, r)
+    ensure_schedule_type(page, r["type"])
+    before = {e["id"] for e in latest}
+    res = drop_course(page, r["course_id"], r["date"])
+    if res in ("0", "2"):
+        raise RuntimeError({"0": "maximum sessions reached for this course",
+                            "2": "schedule is closed for this date"}[res])
+    after = [e for e in feed(page, r["date"]) if e["id"] not in before
+             and same_day(e, r["date"]) and str(e.get("TrackManualID")) == str(r["course_id"])]
+    if not after:
+        raise RuntimeError("the new session did not appear on the calendar")
+    sid = after[0]["id"]
+    r["fill_id"] = sid          # if anything fails now, the empty session stays for the next run
+    r["move_from"] = None
+    return sid
+
+
+def prepare_session(page, sid, r):
+    ensure_schedule_type(page, r["type"])
+    open_session(page, sid, r["date"])
+    ensure_session_form(page, sid, r)
+
+
+def fill_prepared_session(page, sid, r, dialog_conflicts=()):
+    try:
+        return fill_and_save(page, r, dialog_conflicts)
+    except BrowserTimeout:
+        log("    note: ITI timed out while filling the session; reopening it once")
+        close_dialog(page)
+        prepare_session(page, sid, r)
+        return fill_and_save(page, r, dialog_conflicts)
+
+
 def enter_row(page, r, args, chosen, interactive=True):
     moved = False
     dialog_conflicts = getattr(args, "dialog_conflicts", ())
-    latest = feed(page, r["date"])
-    # Check the current track before dropping a course or moving an empty session.
-    for event in latest:
-        if not matches_slot(event, r) or event.get("id") == r["fill_id"]:
-            continue
-        booked = {norm(n) for n in re.split(r"[,;\n|]", event.get("InstructorName") or "")}
-        for instructor in r["instructors"]:
-            if norm(instructor) in booked:
-                course = event.get("title") or "another session"
-                raise InstructorConflict(f"{instructor} is already scheduled for {course} at this time.")
+    replacing = bool(r.get("existing"))
+    latest = feed(page, r["date"]) if replacing else assert_slot_free(page, r, r.get("fill_id"))
     try:
-        current = [e for e in latest if matches_slot(e, r) and same_course(e, r)]
-        if current and not r.get("existing"):
+        current = sessions_in_slot(latest, r)
+        if current and not replacing:
             raise ScheduleError("A matching ITI session appeared after planning. Verify again.")
         if r["fill_id"]:
             sid = r["fill_id"]
-            if r.get("existing"):
+            if replacing:
                 fields = ("id", "TrackManualID", "title", "InstructorName", "Room", "isOnline")
                 if len(current) != 1 or any(current[0].get(k) != r["existing"].get(k) for k in fields):
                     raise ScheduleError("The ITI session changed during review. Verify it again before replacing.")
             if r["move_from"]:
-                set_type(page, r["type"])
+                latest = assert_slot_free(page, r, sid)
+                ensure_schedule_type(page, r["type"])
                 move_session(page, sid, r["type_id"], r["date"])
                 moved = True
         else:
-            set_type(page, r["type"])
-            before = {e["id"] for e in latest}
-            res = drop_course(page, r["course_id"], r["date"])
-            if res in ("0", "2"):
-                raise RuntimeError({"0": "maximum sessions reached for this course",
-                                    "2": "schedule is closed for this date"}[res])
-            after = [e for e in feed(page, r["date"]) if e["id"] not in before
-                     and same_day(e, r["date"]) and str(e.get("TrackManualID")) == str(r["course_id"])]
-            if not after:
-                raise RuntimeError("the new session did not appear on the calendar")
-            sid = after[0]["id"]
-            r["fill_id"] = sid          # if anything fails now, the empty session stays for the next run
-        open_session(page, sid, r["date"])
+            sid = create_session(page, r)
         try:
-            msg = fill_and_save(page, r, dialog_conflicts)
+            prepare_session(page, sid, r)
+            msg = fill_prepared_session(page, sid, r, dialog_conflicts)
+        except ScheduleError as form_error:
+            if replacing or not r.get("course_id") or not wrong_session_form(form_error):
+                raise
+            log(f"    note: session {sid} opened the wrong form; creating a new {r['type']} session")
+            close_dialog(page)
+            if moved:
+                move_session(page, sid, r["type_id"], dt.date.fromisoformat(r["move_from"]))
+                log(f"   (moved the unused session back to {r['move_from']})")
+                moved = False
+            sid = create_session(page, r)
+            prepare_session(page, sid, r)
+            msg = fill_prepared_session(page, sid, r, dialog_conflicts)
         except MissingOption as e:
             missing = [m for m in e.missing if m in r["instructors"] and e.field in ("option", "instructor")]
             if not missing or not args.add_instructors:
@@ -941,7 +1130,9 @@ def enter_row(page, r, args, chosen, interactive=True):
                 unknown = [name for name in missing if norm(name) not in directory]
                 raise MissingOption(unknown, lookup.options, "instructor") from lookup
             open_track(page, argparse.Namespace(**{**vars(args), **chosen}), interactive=interactive)
+            ensure_schedule_type(page, r["type"])
             open_session(page, sid, r["date"])
+            ensure_session_form(page, sid, r)
             try:
                 msg = fill_and_save(page, r, dialog_conflicts)
             except MissingOption as retry:

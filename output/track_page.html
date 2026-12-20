@@ -1,0 +1,1865 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head id="Head1"><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"><title>Schedule</title><link href="../assets/css/styles.css" rel="stylesheet" type="text/css"><link href="../assets/css/Tab.css" rel="stylesheet" type="text/css">
+	
+   
+<!--[if IE]> <link href="../assets/css/ie.css" rel="stylesheet" type="text/css" /> <![endif]-->
+	  
+	<script type="text/javascript">  
+		// In case you wonder why we pass the "true" parameter,
+		// here is the explanation:
+		//   - When you use jQuery.noConflict(), it deletes
+		//     the "$" global variable.
+		//   - When you use jQuery.noConflict(true), it also
+		//     deletes the "jQuery" global variable.
+	   /* var $jq = jQuery.noConflict(true);*/
+	</script> 
+
+<script type="text/javascript" src="../assets/js/jquery.min.js"></script>
+	<script src="../assets/js/jquery.signalR-1.2.2.min.js"></script>
+	  <script src="../signalr/hubs"></script>
+<script type="text/javascript" src="../assets/js/plugins/forms/ui.spinner.js"></script>
+<script type="text/javascript" src="../assets/js/plugins/forms/jquery.mousewheel.js"></script>
+ 
+
+<script type="text/javascript" src="../assets/js/jquery-ui.min.js"></script>
+
+
+<script type="text/javascript" src="../assets/js/plugins/tables/jquery.dataTables.js"></script>
+<script type="text/javascript" src="../assets/js/plugins/tables/jquery.sortable.js"></script>
+<script type="text/javascript" src="../assets/js/plugins/tables/jquery.resizable.js"></script><style type="text/css">.CRZ{table-layout:fixed;}.CRZ td,.CRZ th{overflow:hidden}.CRC{height:0px;position:relative;}.CRG{margin-left:-5px;position:absolute;z-index:5;}.CRG .CRZ{position:absolute;background-color:red;filter:alpha(opacity=1);opacity:0;width:10px;height:100%;top:0px}.CRL{position:absolute;width:1px}.CRD{ border-left:1px dotted black}</style>
+
+<script type="text/javascript" src="../assets/js/plugins/forms/autogrowtextarea.js"></script>
+<script type="text/javascript" src="../assets/js/plugins/forms/jquery.uniform.js"></script>
+<script type="text/javascript" src="../assets/js/plugins/forms/jquery.inputlimiter.min.js"></script>
+<script type="text/javascript" src="../assets/js/plugins/forms/jquery.tagsinput.min.js"></script>
+<script type="text/javascript" src="../assets/js/plugins/forms/jquery.maskedinput.min.js"></script>
+<script type="text/javascript" src="../assets/js/plugins/forms/jquery.autotab.js"></script>
+<script type="text/javascript" src="../assets/js/plugins/forms/jquery.chosen.min.js"></script>
+<script type="text/javascript" src="../assets/js/plugins/forms/jquery.dualListBox.js"></script>
+<script type="text/javascript" src="../assets/js/plugins/forms/jquery.cleditor.js"></script>
+<script type="text/javascript" src="../assets/js/plugins/forms/jquery.ibutton.js"></script>
+<script type="text/javascript" src="../assets/js/plugins/forms/jquery.validationEngine-en.js"></script>
+<script type="text/javascript" src="../assets/js/plugins/forms/jquery.validationEngine.js"></script>
+
+<script type="text/javascript" src="../assets/js/plugins/uploader/plupload.js"></script>
+<script type="text/javascript" src="../assets/js/plugins/uploader/plupload.html4.js"></script>
+<script type="text/javascript" src="../assets/js/plugins/uploader/plupload.html5.js"></script>
+<script type="text/javascript" src="../assets/js/plugins/uploader/jquery.plupload.queue.js"></script>
+
+<script type="text/javascript" src="../assets/js/plugins/wizards/jquery.form.wizard.js"></script>
+<script type="text/javascript" src="../assets/js/plugins/wizards/jquery.validate.js"></script>
+<script type="text/javascript" src="../assets/js/plugins/wizards/jquery.form.js"></script>
+
+<script type="text/javascript" src="../assets/js/plugins/ui/jquery.collapsible.min.js"></script>
+<script type="text/javascript" src="../assets/js/plugins/ui/jquery.breadcrumbs.js"></script>
+<script type="text/javascript" src="../assets/js/plugins/ui/jquery.tipsy.js"></script>
+<script type="text/javascript" src="../assets/js/plugins/ui/jquery.progress.js"></script>
+<script type="text/javascript" src="../assets/js/plugins/ui/jquery.timeentry.min.js"></script>
+<script type="text/javascript" src="../assets/js/plugins/ui/jquery.colorpicker.js"></script>
+<script type="text/javascript" src="../assets/js/plugins/ui/jquery.jgrowl.js"></script>
+<script type="text/javascript" src="../assets/js/plugins/ui/jquery.fancybox.js"></script>
+<script type="text/javascript" src="../assets/js/plugins/ui/jquery.fileTree.js"></script>
+<script type="text/javascript" src="../assets/js/plugins/ui/jquery.sourcerer.js"></script>
+	<script src="../assets/js/plugins/others/jquery.qtip-1.0.0-rc3.min.js" type="text/javascript"></script>
+<script type="text/javascript" src="../assets/js/plugins/others/jquery.fullcalendar.js"></script>
+    <script src="../assets/js/push.min.js"></script>
+
+<script type="text/javascript" src="../assets/js/plugins/ui/jquery.easytabs.min.js"></script>
+<script type="text/javascript" src="../assets/js/files/bootstrap.js"></script>
+<script type="text/javascript" src="../assets/js/files/functions.js"></script>
+   
+   
+   
+	<!--
+	-->
+	<style>
+	#loading {
+  width: 100%;
+  height: 100%;
+  top: 0px;
+  left: 0px;
+  position: fixed;
+  display: block;
+  opacity: 0.7;
+  background-color: #fff;
+  z-index: 99;
+  text-align: center;
+}
+#loading-image {
+  position: absolute;
+  left: 50%;
+   top: 50%;
+  z-index: 100;
+}
+.icos-bell2:hover::before{
+	content: url(../assets/images/icons/usual/icon-bell.png);
+}
+#notifecationdata>li{
+	width:350px
+}
+#notifecationdata{
+   max-height: 400px;
+	overflow-y: scroll;
+}
+</style>
+   <script language="javascript" type="text/javascript">
+	   $(window).load(function () {
+		   $('#loading').fadeOut(2000);
+		   $('#loading').hide();
+			  });
+	   
+</script>
+
+</head>
+<body>
+  
+	  <!--  Top line begins -->
+<div id="top">
+	<div class="wrapper">
+		
+		
+		<div id="loading" style="display: none;">
+			<img id="loading-image" src="../assets/images/elements/loaders/10.gif" alt="">
+			<div class="clear">
+				</div>
+		</div>
+		<!-- Right top nav -->
+		<div class="topNav">
+			<ul class="userNav">
+				
+				
+				<li><a href="../intlogin.aspx?act=logout" class="logout tipN" original-title="Logout"></a></li>
+			   
+			</ul>
+			<a title="" class="iButton"></a>
+			<a title="" class="iTop"></a>
+		   
+		</div>
+		
+		<!-- Responsive nav -->
+		<ul class="altMenu">
+		   
+		  <li><a href="?grouid=3" title="" class="exp subClosed">Setup</a><ul style="display: none;"><li><a href="../Setup/CourseManual.aspx?grouid=3">Course Setup</a></li><li><a href="../Setup/InstructorCourse.aspx?grouid=3">Instructors List</a></li><li><a href="../Setup/room.aspx?grouid=3">Room</a></li></ul></li><li><a href="?grouid=14" title="" class="exp subClosed">Tracks</a><ul style="display: none;"><li><a href="../Setup/Track.aspx?grouid=14">Track Setup</a></li><li><a href="../Setup/TrackManager.aspx?grouid=14">Track Manager</a></li></ul></li><li><a href="?grouid=16" title="" class="exp subClosed">Setup</a><ul style="display: none;"><li><a href="../Reports/CourseInTrack.aspx?grouid=16">Courses In Track</a></li><li><a href="../Reports/CourseManual.aspx?grouid=16">Course List</a></li><li><a href="../Reports/Clist.aspx?grouid=16">Course Manual</a></li><li><a href="../Reports/trackManual.aspx?grouid=16">Track Manual</a></li><li><a href="../Reports/instlist.aspx?grouid=16">Instructor  List</a></li><li><a href="../Reports/TracksInIntake.aspx?grouid=16">Tracks In Intake</a></li><li><a href="../Reports/TrackManualDon.aspx?grouid=16">All Track Manual</a></li><li><a href="../Reports/student.aspx?grouid=16">Students Lists</a></li><li><a href="../Reports/studentpw.aspx?grouid=16">Students Passwords</a></li></ul></li><li><a href="?grouid=1" title="" class="exp subClosed">Schedule</a><ul style="display: none;"><li><a href="../Schedule/Default.aspx?grouid=1">Schedule</a></li><li><a href="../Schedule/ScheduleInstructorView.aspx?grouid=1">Tracks Schedules</a></li><li><a href="../Schedule/ViewSchedule.aspx?grouid=1">View track Schedule</a></li></ul></li><li><a href="?grouid=15" title="" class="exp subClosed">Student</a><ul style="display: none;"><li><a href="../Setup/Student.aspx?grouid=15">Add/Edit Students</a></li><li><a href="../Setup/StudentProfile.aspx?grouid=15">Student Profile</a></li><li><a href="../Setup/StudentKPI.aspx?grouid=15">StudentKPI</a></li></ul></li><li><a href="?grouid=17" title="" class="exp subClosed">Schedule</a><ul style="display: none;"><li><a href="../Reports/schedule.aspx?grouid=17">schedule</a></li></ul></li><li><a href="?grouid=6" title="" class="exp subClosed">Grades</a><ul style="display: none;"><li><a href="../Grades/StudentGrade.aspx?grouid=6">Student Grades</a></li><li><a href="../Grades/StudentGradeForSuper.aspx?grouid=6">Supervisor Student Grade</a></li><li><a href="../Grades/ModifyCorrectiveStudents.aspx?grouid=6">Corrective Grade</a></li><li><a href="../Grades/ModifyCorrectiveExternal.aspx?grouid=6">Corrective External</a></li><li><a href="../Grades/SoftSkillsGrade.aspx?grouid=6">Soft Skills Grade</a></li><li><a href="../Grades/CorrectiveSoftskillsGen.aspx?grouid=6">Soft Skills Grade corrective</a></li></ul></li><li><a href="?grouid=18" title="" class="exp subClosed">Grades</a><ul style="display: none;"><li><a href="../Reports/DeptHeadNoGrade.aspx?grouid=18">Late Grade</a></li><li><a href="../Reports/TrackGrade.aspx?grouid=18">Grades</a></li></ul></li><li><a href="?grouid=4" title="" class="exp subClosed">Evaluation</a><ul style="display: none;"><li><a href="../Evaluation/EvaluationCriteria.aspx?grouid=4">Evaluation Criteria</a></li><li><a href="../Evaluation/LateStudent.aspx?grouid=4">Late Student</a></li></ul></li><li><a href="?grouid=19" title="" class="exp subClosed">Evaluation</a><ul style="display: none;"><li><a href="../Reports/TrackOwnerEval.aspx?grouid=19">Track Owner Evaluation</a></li><li><a href="../Reports/EvaluationInst.aspx?grouid=19">My Evaluatoion</a></li><li><a href="../Reports/Evaluation.aspx?grouid=19">Main Instructors Evaluation</a></li><li><a href="../Reports/SoftEval.aspx?grouid=19">Soft Skills Evaluation</a></li><li><a href="../Reports/EvalStaffHours.aspx?grouid=19">Evaluated Staff Hours</a></li></ul></li><li><a href="?grouid=5" title="" class="exp subClosed">Reports</a><ul style="display: none;"><li><a href="../Reports/status.aspx?grouid=5">Status Report</a></li><li><a href="../Reports/ICC.aspx?grouid=5">ICC Reports</a></li></ul></li><li><a href="?grouid=20" title="" class="exp subClosed">Hours</a><ul style="display: none;"><li><a href="../Reports/TrackHours.aspx?grouid=20">Track Hours</a></li><li><a href="../Reports/InstructorHours.aspx?grouid=20">My Hours</a></li><li><a href="../Reports/SoftSkillsHours.aspx?grouid=20">Soft Skills Hours</a></li><li><a href="../Reports/TOTHours.aspx?grouid=20">TOT Staff Hours</a></li><li><a href="../Reports/DetailedStaffHours.aspx?grouid=20">Detailed Staff Hours</a></li><li><a href="../Reports/DetailedTrackH2.aspx?grouid=20">Detailed TrackH2</a></li></ul></li><li><a href="?grouid=13" title="" class="exp subClosed">Skills Matrix</a><ul style="display: none;"><li><a href="../Skill/Qualifications.aspx?grouid=13">Qualifications Form</a></li><li><a href="../Skill/QualificationRpt.aspx?grouid=13">Instructor Skill Matrix</a></li><li><a href="../Skill/TechEvaluation.aspx?grouid=13">Technology Evaluation</a></li><li><a href="../Skill/InstEvalAverage.aspx?grouid=13">Instructor Evaluation Average</a></li><li><a href="../Skill/InstrAverTeachHou.aspx?grouid=13">Instructor Data</a></li></ul></li><li><a href="?grouid=21" title="" class="exp subClosed">Human Resources</a><ul style="display: none;"></ul></li><li><a href="?grouid=11" title="" class="exp subClosed">Student Affairs</a><ul style="display: none;"><li><a href="../StudentAffairs/AverageStudent.aspx?grouid=11">AverageStudent</a></li><li><a href="../StudentAffairs/ViewAbsentStudent.aspx?grouid=11">ViewAbsentStudent</a></li><li><a href="../StudentAffairs/ViewAttendStudent.aspx?grouid=11">ViewAttendStudent</a></li><li><a href="../StudentAffairs/ViewLateStudent.aspx?grouid=11">ViewLateStudent</a></li></ul></li><li><a href="?grouid=22" title="" class="exp subClosed">Budget</a><ul style="display: none;"><li><a href="../Reports/ConsumedBud.aspx?grouid=22">Consumed Budget</a></li></ul></li><li><a href="?grouid=12" title="" class="exp subClosed">Requirement</a><ul style="display: none;"><li><a href="../Requests/AddRequest.aspx?grouid=12">Add Requirement</a></li></ul></li>
+		   <li><a title="" target="_blank" href="https://apps.iti.gov.eg/Managment/userurl.aspx?ur=Employee/EmployeeHomePage.aspx&amp;un=3962">
+			   <span>HR</span></a>
+			</li>
+			 <li><a title="" target="_blank" href="http://eems.iti.gov.eg/">
+			   <span>EEMS</span></a>
+			</li>
+		</ul>
+		
+		<div class="clear"></div>
+	</div>
+</div>
+<!-- Top line ends -->
+<!-- Sidebar begins -->
+<div id="sidebar" class="with">
+
+	<!-- Main nav -->
+	<div class="mainNav">
+		<div class="user">
+			<a title="" class="leftUserDrop"><img id="imguserpic" src="../assets/images/Barcode%20last/" style="width: 72px; height: 70px;"></a> <span id="lblusername"></span>
+			
+		</div>
+		
+		<!-- Responsive nav -->
+		<div class="altNav">
+			<div class="userSearch">
+			   
+			</div>
+			
+			<!-- User nav -->
+			<ul class="userNav">
+				
+				<li><a href="../intlogin.aspx?act=logout" title="" class="logout"></a></li>
+			</ul>
+		</div>
+		
+		<!-- Main nav -->
+		<ul class="nav">
+			<li><a href="?grouid=3"><img src="../assets/images/icons/mainnav/dashboard.png"><span>Setup</span></a><ul><li><a href="../Setup/CourseManual.aspx" title=""><span class="icol-fullscreen"></span>Course Setup</a></li><li><a href="../Setup/InstructorCourse.aspx" title=""><span class="icol-fullscreen"></span>Instructors List</a></li><li><a href="../Setup/room.aspx" title=""><span class="icol-fullscreen"></span>Room</a></li></ul></li><li><a href="?grouid=1"><img src="../assets/images/icons/mainnav/dashboard.png"><span>Schedule</span></a><ul><li><a href="../Schedule/Default.aspx" title=""><span class="icol-fullscreen"></span>Schedule</a></li><li><a href="../Schedule/ScheduleInstructorView.aspx" title=""><span class="icol-fullscreen"></span>Tracks Schedules</a></li><li><a href="../Schedule/ViewSchedule.aspx" title=""><span class="icol-fullscreen"></span>View track Schedule</a></li></ul></li><li><a href="?grouid=6"><img src="../assets/images/icons/mainnav/dashboard.png"><span>Grades</span></a><ul><li><a href="../Grades/StudentGrade.aspx" title=""><span class="icol-fullscreen"></span>Student Grades</a></li><li><a href="../Grades/StudentGradeForSuper.aspx" title=""><span class="icol-fullscreen"></span>Supervisor Student Grade</a></li><li><a href="../Grades/ModifyCorrectiveStudents.aspx" title=""><span class="icol-fullscreen"></span>Corrective Grade</a></li><li><a href="../Grades/ModifyCorrectiveExternal.aspx" title=""><span class="icol-fullscreen"></span>Corrective External</a></li><li><a href="../Grades/SoftSkillsGrade.aspx" title=""><span class="icol-fullscreen"></span>Soft Skills Grade</a></li><li><a href="../Grades/CorrectiveSoftskillsGen.aspx" title=""><span class="icol-fullscreen"></span>Soft Skills Grade corrective</a></li></ul></li><li><a href="?grouid=4"><img src="../assets/images/icons/mainnav/dashboard.png"><span>Evaluation</span></a><ul><li><a href="../Evaluation/EvaluationCriteria.aspx" title=""><span class="icol-fullscreen"></span>Evaluation Criteria</a></li><li><a href="../Evaluation/LateStudent.aspx" title=""><span class="icol-fullscreen"></span>Late Student</a></li></ul></li><li><a href="?grouid=5"><img src="../assets/images/icons/mainnav/dashboard.png"><span>Reports</span></a><ul><li><a href="../Reports/status.aspx" title=""><span class="icol-fullscreen"></span>Status Report</a></li><li><a href="../Reports/ICC.aspx" title=""><span class="icol-fullscreen"></span>ICC Reports</a></li></ul></li><li><a href="?grouid=13"><img src="../assets/images/icons/mainnav/dashboard.png"><span>Skills Matrix</span></a><ul><li><a href="../Skill/Qualifications.aspx" title=""><span class="icol-fullscreen"></span>Qualifications Form</a></li><li><a href="../Skill/QualificationRpt.aspx" title=""><span class="icol-fullscreen"></span>Instructor Skill Matrix</a></li><li><a href="../Skill/TechEvaluation.aspx" title=""><span class="icol-fullscreen"></span>Technology Evaluation</a></li><li><a href="../Skill/InstEvalAverage.aspx" title=""><span class="icol-fullscreen"></span>Instructor Evaluation Average</a></li><li><a href="../Skill/InstrAverTeachHou.aspx" title=""><span class="icol-fullscreen"></span>Instructor Data</a></li></ul></li><li><a href="?grouid=11"><img src="../assets/images/icons/mainnav/dashboard.png"><span>Student Affairs</span></a><ul><li><a href="../StudentAffairs/AverageStudent.aspx" title=""><span class="icol-fullscreen"></span>AverageStudent</a></li><li><a href="../StudentAffairs/ViewAbsentStudent.aspx" title=""><span class="icol-fullscreen"></span>ViewAbsentStudent</a></li><li><a href="../StudentAffairs/ViewAttendStudent.aspx" title=""><span class="icol-fullscreen"></span>ViewAttendStudent</a></li><li><a href="../StudentAffairs/ViewLateStudent.aspx" title=""><span class="icol-fullscreen"></span>ViewLateStudent</a></li></ul></li><li><a href="?grouid=12"><img src="../assets/images/icons/mainnav/dashboard.png"><span>Requirement</span></a><ul><li><a href="../Requests/AddRequest.aspx" title=""><span class="icol-fullscreen"></span>Add Requirement</a></li></ul></li>
+			<li><a title="" target="_blank" href="https://apps.iti.gov.eg/Managment/userurl.aspx?ur=Employee/EmployeeHomePage.aspx&amp;un=3962">
+				<img src="../assets/images/icons/mainnav/ui.png" alt=""><span>HR</span></a>
+			</li>
+			<li><a title="" target="_blank" href="http://eems.iti.gov.eg/">
+				<img src="../assets/images/icons/mainnav/statistics.png" alt=""><span>EEMS</span></a>
+			</li>
+			
+		</ul>
+	</div>
+	
+	<!-- Secondary nav -->
+	<div class="secNav">
+		<div class="secWrapper">
+			<div class="secTop">
+				<div class="balance">
+					<div class="balInfo">
+						Date:<span>17/12/2026</span></div>
+					
+				</div>
+			   
+			</div>
+			<!-- Tabs container -->
+			<div class="tab-container">
+			   
+				<div class="divider">
+					<span></span>
+				</div>
+				<div id="general">
+					<ul class="subNav">
+						<li><a href="../Schedule/Default.aspx?grouid=1" title=""><span class="icos-list"></span>Schedule</a></li><li><a href="../Schedule/ScheduleInstructorView.aspx?grouid=1" title=""><span class="icos-list"></span>Tracks Schedules</a></li><li><a href="../Schedule/ViewSchedule.aspx?grouid=1" title="" class="noBorderB"><span class="icos-list"></span>View track Schedule</a></li>
+					</ul>
+				</div>
+			</div>
+			<div class="divider">
+				<span></span>
+			</div>
+		</div> 
+	   <div class="clear"></div>
+   </div>
+</div>
+<!-- Sidebar ends -->
+	
+<!-- Content begins -->
+<div id="content">
+	<div class="contentTop">
+		<span class="pageTitle"><span class="icon-link"></span>Schedule</span>
+		
+		<div class="clear"></div>
+	</div>
+	
+	<!-- Breadcrumbs line -->
+	<div class="breadLine">
+		<div class="bc">
+			<ul id="breadcrumbs" class="breadcrumbs">
+				
+				
+	<li><a href="?grouid=1">Schedule</a><ul><li><a href="../Schedule/Default.aspx?grouid=1" title=""><span class="icos-list"></span>Schedule</a></li><li><a href="../Schedule/ScheduleInstructorView.aspx?grouid=1" title=""><span class="icos-list"></span>Tracks Schedules</a></li><li><a href="../Schedule/ViewSchedule.aspx?grouid=1" title=""><span class="icos-list"></span>View track Schedule</a></li></ul> </li>
+				<li class="current"><a href="#" title="">Schedule</a></li>
+			</ul>
+		</div>
+		<div class="breadLinks">
+			<ul>
+			   
+				<li class="has" onclick="getNotification()">
+					<a title="">
+						<i class="icos-bell2"></i>
+						<span>Notifications</span>
+						<strong id="notificationCount">2036</strong>
+						<span><img src="../assets/images/elements/control/hasddArrow.png" alt=""></span>
+					</a>
+					<ul id="notifecationdata">
+						<li id="notificationTitel" style="position: sticky;top: 0px;" class="whead noBorderB">
+							<p style="padding-top: 0px;display: flex;justify-content: space-between;font-weight: bold;">
+							
+							<a href="#" class="btn" style="margin: 5px;" onclick="clearNotification()">clear</a>
+							</p></li>
+					   
+					</ul>
+				   
+					 
+
+				   
+				</li>
+			</ul>
+			 <div class="clear"></div>
+		</div>
+		
+	</div>
+	
+	<!-- Main content -->
+	<div class="wrapper">
+		
+		<form method="post" action="./Default.aspx?grouid=1" id="form11" class="main" enctype="multipart/form-data">
+<div class="aspNetHidden">
+<input type="hidden" name="_TSM_HiddenField_" id="_TSM_HiddenField_" value="waLRj7BAFGHZZsNrhVsBe3mej2rWHPs3CfbGDuGkLok1" style="">
+
+
+
+
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['form11'];
+if (!theForm) {
+    theForm = document.form11;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/ManagementSystem/WebResource.axd?d=P87CZvkgQv890KqrIcSF5LasAQmdwE4SMYIZK63ArYND8E3IqHHLB9R1XpAREvTMNQmTSvMNPXfWkiYk4-XI4ubpioU1&amp;t=639320173590353778" type="text/javascript"></script>
+
+
+<script src="/ManagementSystem/ScriptResource.axd?d=X6VJ-4BkghUL957zw1vyj4ZDf-mLL6Su6JTXqexKManJizEdshw8rEYcsDU3zN6e2heBycSahIzAv3367_OtkY_RSbQBbOgTUbQ-CFNKDOrZfRXZ0&amp;t=ffffffffafdfa956" type="text/javascript"></script>
+<script src="/ManagementSystem/ScriptResource.axd?d=JTmbNF6U9LYuJUjHisdr9Z8TvFA4xXexy44MPVcSL79h97LIg9k4n78BefBTm-l2bwVuq4o0V4SG074uV2TgrdrYXVP4AgGYU2sj0aanUuVy_x_L2Tu2AeBumk_WRb-Hz_-QxA2&amp;t=ffffffffafdfa956" type="text/javascript"></script>
+<script src="/ManagementSystem/Schedule/Default.aspx?_TSM_CombinedScripts_=True&amp;v=waLRj7BAFGHZZsNrhVsBe3mej2rWHPs3CfbGDuGkLok1&amp;_TSM_Bundles_=" type="text/javascript"></script>
+<script src="/ManagementSystem/ScriptResource.axd?d=uPzOLVlUMjq-i5mTKFY693bxo3bkDWhmKTzA1v21eJN5xOXclhlCzx2FB__oVt8-GZ-lLFncw9bB3R9NC7mz0-lg7l2FekaKG-PXeTCVDP4qC4WgxcpcM1pw8Yi5fwtsER39LQ2&amp;t=ffffffffafdfa956" type="text/javascript"></script>
+<script src="/ManagementSystem/ScriptResource.axd?d=Tr-Crt3Sltc7IpCUS-jLQrQcqo1LlDzEkB2IDfY3g0_SgWG-3q24ZZv648LiVlApk2CQgx4dvpgMXx9rk-RKDaLDYc1Es6MPn1pWuowbRNKJerWWRcBKRPLbZsF1Fxwz0Fv-Ng2&amp;t=ffffffffafdfa956" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+var PageMethods = function() {
+PageMethods.initializeBase(this);
+this._timeout = 0;
+this._userContext = null;
+this._succeeded = null;
+this._failed = null;
+}
+PageMethods.prototype = {
+_get_path:function() {
+ var p = this.get_path();
+ if (p) return p;
+ else return PageMethods._staticInstance.get_path();},
+addSessionselect:function(start,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'addSessionselect',false,{start:start},succeededCallback,failedCallback,userContext); },
+UpdateSession:function(cevent,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'UpdateSession',false,{cevent:cevent},succeededCallback,failedCallback,userContext); },
+UpdateEvent:function(cevent,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'UpdateEvent',false,{cevent:cevent},succeededCallback,failedCallback,userContext); },
+UpdateSessionTime:function(improperEvent,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'UpdateSessionTime',false,{improperEvent:improperEvent},succeededCallback,failedCallback,userContext); },
+DeleteEvent:function(id,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'DeleteEvent',false,{id:id},succeededCallback,failedCallback,userContext); },
+addCoursedrop:function(improperEvent,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'addCoursedrop',false,{improperEvent:improperEvent},succeededCallback,failedCallback,userContext); },
+DeleteSession:function(id,programintakeid,SessionDate,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'DeleteSession',false,{id:id,programintakeid:programintakeid,SessionDate:SessionDate},succeededCallback,failedCallback,userContext); }}
+PageMethods.registerClass('PageMethods',Sys.Net.WebServiceProxy);
+PageMethods._staticInstance = new PageMethods();
+PageMethods.set_path = function(value) { PageMethods._staticInstance.set_path(value); }
+PageMethods.get_path = function() { return PageMethods._staticInstance.get_path(); }
+PageMethods.set_timeout = function(value) { PageMethods._staticInstance.set_timeout(value); }
+PageMethods.get_timeout = function() { return PageMethods._staticInstance.get_timeout(); }
+PageMethods.set_defaultUserContext = function(value) { PageMethods._staticInstance.set_defaultUserContext(value); }
+PageMethods.get_defaultUserContext = function() { return PageMethods._staticInstance.get_defaultUserContext(); }
+PageMethods.set_defaultSucceededCallback = function(value) { PageMethods._staticInstance.set_defaultSucceededCallback(value); }
+PageMethods.get_defaultSucceededCallback = function() { return PageMethods._staticInstance.get_defaultSucceededCallback(); }
+PageMethods.set_defaultFailedCallback = function(value) { PageMethods._staticInstance.set_defaultFailedCallback(value); }
+PageMethods.get_defaultFailedCallback = function() { return PageMethods._staticInstance.get_defaultFailedCallback(); }
+PageMethods.set_enableJsonp = function(value) { PageMethods._staticInstance.set_enableJsonp(value); }
+PageMethods.get_enableJsonp = function() { return PageMethods._staticInstance.get_enableJsonp(); }
+PageMethods.set_jsonpCallbackParameter = function(value) { PageMethods._staticInstance.set_jsonpCallbackParameter(value); }
+PageMethods.get_jsonpCallbackParameter = function() { return PageMethods._staticInstance.get_jsonpCallbackParameter(); }
+PageMethods.set_path("Default.aspx");
+PageMethods.addSessionselect= function(start,onSuccess,onFailed,userContext) {PageMethods._staticInstance.addSessionselect(start,onSuccess,onFailed,userContext); }
+PageMethods.UpdateSession= function(cevent,onSuccess,onFailed,userContext) {PageMethods._staticInstance.UpdateSession(cevent,onSuccess,onFailed,userContext); }
+PageMethods.UpdateEvent= function(cevent,onSuccess,onFailed,userContext) {PageMethods._staticInstance.UpdateEvent(cevent,onSuccess,onFailed,userContext); }
+PageMethods.UpdateSessionTime= function(improperEvent,onSuccess,onFailed,userContext) {PageMethods._staticInstance.UpdateSessionTime(improperEvent,onSuccess,onFailed,userContext); }
+PageMethods.DeleteEvent= function(id,onSuccess,onFailed,userContext) {PageMethods._staticInstance.DeleteEvent(id,onSuccess,onFailed,userContext); }
+PageMethods.addCoursedrop= function(improperEvent,onSuccess,onFailed,userContext) {PageMethods._staticInstance.addCoursedrop(improperEvent,onSuccess,onFailed,userContext); }
+PageMethods.DeleteSession= function(id,programintakeid,SessionDate,onSuccess,onFailed,userContext) {PageMethods._staticInstance.DeleteSession(id,programintakeid,SessionDate,onSuccess,onFailed,userContext); }
+var gtc = Sys.Net.WebServiceProxy._generateTypedConstructor;
+if (typeof(CalendarCourse) === 'undefined') {
+var CalendarCourse=gtc("CalendarCourse");
+CalendarCourse.registerClass('CalendarCourse');
+}
+if (typeof(CalendarEvent) === 'undefined') {
+var CalendarEvent=gtc("CalendarEvent");
+CalendarEvent.registerClass('CalendarEvent');
+}
+//]]>
+</script>
+
+<div class="aspNetHidden">
+
+	
+	
+	
+</div>
+		<fieldset>
+			<script type="text/javascript">
+			   function InitCss(){
+	
+																					 //===== File manager =====//	
+	
+																					 //$().ready(function() {
+																					 //var elf = $('#fileManager').elfinder({
+																					 // lang: 'ru',             // language (OPTIONAL)
+																					 //url : 'php/connector.php'  // connector URL (REQUIRED)
+																					 //	}).elfinder('instance');			
+																					 //});	
+	
+	
+																					 //===== ShowCode plugin for <pre> tag =====//
+
+																					 //$('.code').sourcerer('js html css php'); // Display all languages
+	
+	
+																					 //===== Left navigation styling =====//
+	
+																	$('.subNav li a.this').parent('li').addClass('activeli');
+
+
+																					 //===== Login pic hover animation =====//
+	
+																		 $(".loginPic").hover(
+																			  function() { 
+		
+														 $('.logleft, .logback').animate({left:10, opacity:1},200); 
+															  $('.logright').animate({right:10, opacity:1},200); },
+		
+																						 function() { 
+																							 $('.logleft, .logback').animate({left:0, opacity:0},200);
+																							 $('.logright').animate({right:0, opacity:0},200); }
+																					 );
+	
+	
+																					 //===== Image gallery control buttons =====//
+	
+																					 $(".gallery ul li").hover(
+																						 function() { $(this).children(".actions").show("fade", 200); },
+																						 function() { $(this).children(".actions").hide("fade", 200); }
+																					 );
+	
+	
+																					 //===== Autocomplete =====//
+	
+																					 var availableTags = [ "ActionScript", "AppleScript", "Asp", "BASIC", "C", "C++", "Clojure", "COBOL", "ColdFusion", "Erlang", "Fortran", "Groovy", "Haskell", "Java", "JavaScript", "Lisp", "Perl", "PHP", "Python", "Ruby", "Scala", "Scheme" ];
+																					 $( ".ac" ).autocomplete({
+																						 source: availableTags
+																					 });	
+
+
+																					 //===== jQuery file tree =====//
+	
+																					 //$('.filetree').fileTree({
+																					 //  root: '../images/',
+																					 //script: 'php/jqueryFileTree.php',
+																					 //expandSpeed: 200,
+																					 //collapseSpeed: 200,
+																					 //multiFolder: true
+																					 //}, function(file) {
+																					 //  alert(file);
+																					 //});
+	
+	
+																					 //===== Sortable columns =====//
+	
+																					 $("table").tablesorter();
+	
+	
+																					 //===== Resizable columns =====//
+	
+																					 $("#resize, #resize2").colResizable({
+																						 liveDrag:true,
+																						 draggingClass:"dragging" 
+																					 });
+	
+	
+																					 //===== Bootstrap functions =====//
+	
+																					 // Loading button
+																					 $('#loading').click(function () {
+																						 var btn = $(this)
+																						 btn.button('loading')
+																						 setTimeout(function () {
+																							 btn.button('reset')
+																						 }, 3000)
+																					 });
+	
+																					 // Dropdown
+																					 $('.dropdown-toggle').dropdown();
+	
+	
+																					 //===== Animated progress bars (ID dependency) =====//
+	
+																					 var percent = $('#bar1').attr('title');
+																					 $('#bar1').animate({width: percent},1000);
+	
+																					 var percent = $('#bar2').attr('title');
+																					 $('#bar2').animate({width: percent},1000);
+
+																					 var percent = $('#bar3').attr('title');
+																					 $('#bar3').animate({width: percent},1000);
+
+																					 var percent = $('#bar4').attr('title');
+																					 $('#bar4').animate({width: percent},1000);
+
+																					 var percent = $('#bar5').attr('title');
+																					 $('#bar5').animate({width: percent},1000);
+
+																					 var percent = $('#bar6').attr('title');
+																					 $('#bar6').animate({width: percent},1000);
+	
+																					 var percent = $('#bar7').attr('title');
+																					 $('#bar7').animate({width: percent},1000);
+	
+																					 var percent = $('#bar8').attr('title');
+																					 $('#bar8').animate({width: percent},1000);
+	
+																					 var percent = $('#bar9').attr('title');
+																					 $('#bar9').animate({width: percent},1000);
+
+																					 var percent = $('#bar10').attr('title');
+																					 $('#bar10').animate({width: percent},1000);
+
+
+																					 //===== Fancybox =====//
+	
+																					 $(".lightbox").fancybox({
+																						 'padding': 2
+																					 });
+	
+	
+																					 //===== Color picker =====//
+	
+																					 $('#cPicker').ColorPicker({
+																						 color: '#e62e90',
+																						 onShow: function (colpkr) {
+																							 $(colpkr).fadeIn(500);
+																							 return false;
+																						 },
+																						 onHide: function (colpkr) {
+																							 $(colpkr).fadeOut(500);
+																							 return false;
+																						 },
+																						 onChange: function (hsb, hex, rgb) {
+																							 $('#cPicker div').css('backgroundColor', '#' + hex);
+																						 }
+																					 });
+	
+																					 $('#flatPicker').ColorPicker({flat: true});
+
+
+																					 //===== Time picker =====//
+	
+																					 $('.timepicker').timeEntry({
+																						 show24Hours: true, // 24 hours format
+																						 showSeconds: true, // Show seconds?
+																						 spinnerImage: 'images/elements/ui/spinner.png', // Arrows image
+																						 spinnerSize: [19, 26, 0], // Image size
+																						 spinnerIncDecOnly: true // Only up and down arrows
+																					 });
+	
+
+																					 //===== Usual validation engine=====//
+
+																					 $("#usualValidate").validate({
+																						 rules: {
+																							 firstname: "required",
+																							 minChars: {
+																								 required: true,
+																								 minlength: 3
+																							 },
+																							 maxChars: {
+																								 required: true,
+																								 maxlength: 6
+																							 },
+																							 mini: {
+																								 required: true,
+																								 min: 3
+																							 },
+																							 maxi: {
+																								 required: true,
+																								 max: 6
+																							 },
+																							 range: {
+																								 required: true,
+																								 range: [6, 16]
+																							 },
+																							 emailField: {
+																								 required: true,
+																								 email: true
+																							 },
+																							 urlField: {
+																								 required: true,
+																								 url: true
+																							 },
+																							 dateField: {
+																								 required: true,
+																								 date: true
+																							 },
+																							 digitsOnly: {
+																								 required: true,
+																								 digits: true
+																							 },
+																							 enterPass: {
+																								 required: true,
+																								 minlength: 5
+																							 },
+																							 repeatPass: {
+																								 required: true,
+																								 minlength: 5,
+																								 equalTo: "#enterPass"
+																							 },
+																							 customMessage: "required",
+																							 topic: {
+																								 required: "#newsletter:checked",
+																								 minlength: 2
+																							 },
+																							 agree: "required"
+																						 },
+																						 messages: {
+																							 customMessage: {
+																								 required: "Bazinga! This message is editable",
+																							 },
+																							 agree: "Please accept our policy"
+																						 }
+																					 });
+	
+	
+																					 //===== Validation engine =====//
+	
+																					 $("#validate").validationEngine();
+
+	
+																					 //===== iButtons =====//
+	
+																					 $('.on_off :checkbox, .on_off :radio').iButton({
+																						 labelOn: "",
+																						 labelOff: "",
+																						 enableDrag: false 
+																					 });
+	
+																					 $('.yes_no :checkbox, .yes_no :radio').iButton({
+																						 labelOn: "On",
+																						 labelOff: "Off",
+																						 enableDrag: false
+																					 });
+	
+																					 $('.enabled_disabled :checkbox, .enabled_disabled :radio').iButton({
+																						 labelOn: "Enabled",
+																						 labelOff: "Disabled",
+																						 enableDrag: false
+																					 });
+	
+	
+	
+																					 //===== Notification boxes =====//
+	
+																					 $(".nNote").click(function() {
+																						 $(this).fadeTo(200, 0.00, function(){ //fade
+																							 $(this).slideUp(200, function() { //slide up
+																								 $(this).remove(); //then remove from the DOM
+																							 });
+																						 });
+																					 });	
+	
+	
+																					 //===== Animate current li when closing button clicked =====//
+	
+																					 $(".remove").click(function() {
+																						 $(this).parent('li').fadeTo(200, 0.00, function(){ //fade
+																							 $(this).slideUp(200, function() { //slide up
+																								 $(this).remove(); //then remove from the DOM
+																							 });
+																						 });
+																					 });	
+	
+	
+	
+																					 //===== Check all checbboxes =====//
+	
+																					 $(".titleIcon input:checkbox").click(function() {
+																						 var checkedStatus = this.checked;
+																						 $("#checkAll tbody tr td:first-child input:checkbox").each(function() {
+																							 this.checked = checkedStatus;
+																							 if (checkedStatus == this.checked) {
+																								 $(this).closest('.checker > span').removeClass('checked');
+																								 $(this).closest('table tbody tr').removeClass('thisRow');
+																							 }
+																							 if (this.checked) {
+																								 $(this).closest('.checker > span').addClass('checked');
+																								 $(this).closest('table tbody tr').addClass('thisRow');
+																							 }
+																						 });
+																					 });	
+	
+																					 $(function() {
+																						 $('#checkAll tbody tr td:first-child input[type=checkbox]').change(function() {
+																							 $(this).closest('tr').toggleClass("thisRow", this.checked);
+																						 });
+																					 });
+
+
+																					 //===== File uploader =====//
+	
+//	$("#uploader").pluploadQueue({
+//		runtimes : 'html5,html4',
+//		url : 'php/upload.php',
+//		max_file_size : '100kb',
+//		unique_names : true,
+//		filters : [
+//			{title : "Image files", extensions : "jpg,gif,png"}
+//		]
+//	});
+//	
+	
+																					 //===== Wizards =====//
+	
+																					 $("#wizard1").formwizard({
+																						 formPluginEnabled: true, 
+																						 validationEnabled: false,
+																						 focusFirstInput : false,
+																						 disableUIStyles : true,
+	
+																						 formOptions :{
+																							 success: function(data){$("#status1").fadeTo(500,1,function(){ $(this).html("<span>Form was submitted!</span>").fadeTo(5000, 0); })},
+																							 beforeSubmit: function(data){$("#w1").html("<span>Form was submitted with ajax. Data sent to the server: " + $.param(data) + "</span>");},
+																							 resetForm: true
+																						 }
+																					 });
+	
+																					 $("#wizard2").formwizard({ 
+																						 formPluginEnabled: true,
+																						 validationEnabled: true,
+																						 focusFirstInput : false,
+																						 disableUIStyles : true,
+	
+																						 formOptions :{
+																							 success: function(data){$("#status2").fadeTo(500,1,function(){ $(this).html("<span>Form was submitted!</span>").fadeTo(5000, 0); })},
+																							 beforeSubmit: function(data){$("#w2").html("<span>Form was submitted with ajax. Data sent to the server: " + $.param(data) + "</span>");},
+																							 dataType: 'json',
+																							 resetForm: true
+																						 },
+																						 validationOptions : {
+																							 rules: {
+																								 bazinga: "required",
+																								 email: { required: true, email: true }
+																							 },
+																							 messages: {
+																								 bazinga: "Bazinga. This note is editable",
+																								 email: { required: "Please specify your email", email: "Correct format is name@domain.com" }
+																							 }
+																						 }
+																					 });
+	
+																					 $("#wizard3").formwizard({
+																						 formPluginEnabled: false, 
+																						 validationEnabled: false,
+																						 focusFirstInput : false,
+																						 disableUIStyles : true
+																					 });
+	
+	
+	
+																					 //===== WYSIWYG editor =====//
+	
+																					 $("#editor").cleditor({
+																						 width:"100%", 
+																						 height:"250px",
+																						 bodyStyle: "margin: 10px; font: 12px Arial,Verdana; cursor:text",
+																						 useCSS:true
+																					 });
+	
+	
+																					 //===== Dual select boxes =====//
+	
+																					 //$.configureBoxes();
+
+
+																					 //===== Chosen plugin =====//
+		
+																					 $(".select").chosen(); 
+	
+	
+																					 //===== Autotabs. Inline data rows =====//
+
+																					 $('.onlyNums input').autotab_magic().autotab_filter('numeric');
+																					 $('.onlyText input').autotab_magic().autotab_filter('text');
+																					 $('.onlyAlpha input').autotab_magic().autotab_filter('alpha');
+																					 $('.onlyRegex input').autotab_magic().autotab_filter({ format: 'custom', pattern: '[^0-9\.]' });
+																					 $('.allUpper input').autotab_magic().autotab_filter({ format: 'alphanumeric', uppercase: true });
+	
+	
+																					 //===== Masked input =====//
+	
+																					 $.mask.definitions['~'] = "[+-]";
+																					 $(".maskDate").mask("99/99/9999",{completed:function(){alert("Callback when completed");}});
+																					 $(".maskPhone").mask("(999) 999-9999");
+																					 $(".maskPhoneExt").mask("(999) 999-9999? x99999");
+																					 $(".maskIntPhone").mask("+33 999 999 999");
+																					 $(".maskTin").mask("99-9999999");
+																					 $(".maskSsn").mask("999-99-9999");
+																					 $(".maskProd").mask("a*-999-a999", { placeholder: " " });
+																					 $(".maskEye").mask("~9.99 ~9.99 999");
+																					 $(".maskPo").mask("PO: aaa-999-***");
+																					 $(".maskPct").mask("99%");
+	
+	
+																					 //===== Tags =====//	
+		
+																					 $('.tags').tagsInput({width:'100%'});
+	
+	
+																					 //===== Input limiter =====//
+	
+																					 $('.lim').inputlimiter({
+																						 limit: 100,
+																						 boxId: 'limitingtext',
+																						 boxAttach: false
+																					 });
+	
+	
+																					 //===== Placeholder =====//
+	
+																					 $('input[placeholder], textarea[placeholder]').placeholder();
+	
+	
+																					 //===== Autogrowing textarea =====//
+	
+																					 $('.auto').elastic();
+																					 $('.auto').trigger('update');
+
+
+																					 //===== Full width sidebar dropdown =====//
+	
+																					 $('.fulldd li').click(function () {
+																						 $(this).children("ul").slideToggle(150);
+																					 });
+																					 $(document).bind('click', function(e) {
+																						 var $clicked = $(e.target);
+																						 if (! $clicked.parents().hasClass("has"))
+																							 $('.fulldd li').children("ul").slideUp(150);
+																					 });
+	
+	
+																					 //===== Top panel search field =====//
+	
+																					 $('.userNav a.search').click(function () {
+																						 $('.topSearch').fadeToggle(150);
+																					 });
+	
+	
+																					 //===== 2 responsive buttons (320px - 480px) =====//
+	
+																					 $('.iTop').click(function () {
+																						 $('#sidebar').slideToggle(100);
+																					 });
+	
+																					 $('.iButton').click(function () {
+																						 $('.altMenu').slideToggle(100);
+																					 });
+
+	
+																					 //===== Animated dropdown for the right links group on breadcrumbs line =====//
+	
+																					 $('.breadLinks ul li').click(function () {
+																						 $(this).children("ul").slideToggle(150);
+																					 });
+																					 $(document).bind('click', function(e) {
+																						 var $clicked = $(e.target);
+																						 if (! $clicked.parents().hasClass("has"))
+																							 $('.breadLinks ul li').children("ul").slideUp(150);
+																					 });
+	
+	
+																					 //===== Easy tabs =====//
+	
+																					 $('#tab-container').easytabs({
+																						 animationSpeed: 300,
+																						 collapsible: false,
+																						 tabActiveClass: "clicked"
+																					 });
+		
+	
+																					 //===== Tabs =====//
+		
+																					 $.fn.contentTabs = function(){ 
+	
+																						 $(this).find(".tab_content").hide(); //Hide all content
+																						 $(this).find("ul.tabs li:first").addClass("activeTab").show(); //Activate first tab
+																						 $(this).find(".tab_content:first").show(); //Show first tab content
+	
+																						 $("ul.tabs li").click(function() {
+																							 $(this).parent().parent().find("ul.tabs li").removeClass("activeTab"); //Remove any "active" class
+																							 $(this).addClass("activeTab"); //Add "active" class to selected tab
+																							 $(this).parent().parent().find(".tab_content").hide(); //Hide all tab content
+																							 var activeTab = $(this).find("a").attr("href"); //Find the rel attribute value to identify the active tab + content
+																							 $(activeTab).show(); //Fade in the active content
+																							 return false;
+																						 });
+	
+																					 };
+																					 $("div[class^='widget']").contentTabs(); //Run function on any div with class name of "Content Tabs"
+
+
+																					 //===== Dynamic data table =====//
+	
+																					 oTable = $('.dTable').dataTable({
+																						 "bJQueryUI": false,
+																						 "bAutoWidth": false,
+																						 "sPaginationType": "full_numbers",
+																						 "sDom": '<"H"fl>t<"F"ip>'
+																					 });
+	
+
+																					 //===== Dynamic table toolbars =====//		
+	
+																					 $('#dyn .tOptions').click(function () {
+																						 $('#dyn .tablePars').slideToggle(200);
+																					 });	
+	
+																					 $('#dyn2 .tOptions').click(function () {
+																						 $('#dyn2 .tablePars').slideToggle(200);
+																					 });	
+	
+	
+																					 $('.tOptions').click(function () {
+																						 $(this).toggleClass("act");
+																					 });
+	
+
+																					 //== Adding class to :last-child elements ==//
+		
+																					 $(".subNav li:last-child a, .formRow:last-child, .userList li:last-child, table tbody tr:last-child td, .breadLinks ul li ul li:last-child, .fulldd li ul li:last-child, .niceList li:last-child").addClass("noBorderB")
+
+	
+																					 //===== Add classes for sub sidebar detection =====//
+	
+																					 if ($('div').hasClass('secNav')) {
+																						 $('#sidebar').addClass('with');
+																						 //$('#content').addClass('withSide');
+																					 }
+																					 else {
+																						 $('#sidebar').addClass('without');
+																						 $('#content').css('margin-left','100px');//.addClass('withoutSide');
+																						 $('#footer > .wrapper').addClass('fullOne');
+																					 };
+
+
+																					 //===== Collapsible elements management =====//
+	
+																					 //$('.exp').collapsible({
+																					 //    defaultOpen: 'current',
+																					 //    cookieName: 'navAct',
+																					 //    cssOpen: 'subOpened',
+																					 //    cssClose: 'subClosed',
+																					 //    speed: 200
+																					 //});
+
+																					 $('.opened').collapsible({
+																						 defaultOpen: 'opened,toggleOpened',
+																						 cssOpen: 'inactive',
+																						 cssClose: 'normal',
+																						 speed: 200
+																					 });
+	
+																					 $('.closed').collapsible({
+																						 defaultOpen: '',
+																						 cssOpen: 'inactive',
+																						 cssClose: 'normal',
+																						 speed: 200
+																					 });
+	
+	
+																					 //===== Accordion =====//		
+	
+																					 $('div.menu_body:eq(0)').show();
+																					 $('.acc .whead:eq(0)').show().css({color:"#2B6893"});
+	
+																					 $(".acc .whead").click(function() {	
+																						 $(this).css({color:"#2B6893"}).next("div.menu_body").slideToggle(200).siblings("div.menu_body").slideUp("slow");
+																						 $(this).siblings().css({color:"#404040"});
+																					 });
+
+
+
+																					 //===== Breadcrumbs =====//
+	
+																					 $('#breadcrumbs').xBreadcrumbs();
+	
+	
+																					 //===== Sparklines =====//
+	
+																					 //$('.balBars').sparkline(
+																					 //'html', {type: 'bar', barColor: '#db6464', height: '18px'}
+																					 // );
+	 
+
+																					 //===== User nav dropdown =====//		
+	
+																					 $('a.leftUserDrop').click(function () {
+																						 $('.leftUser').slideToggle(200);
+																					 });
+																					 $(document).bind('click', function(e) {
+																						 var $clicked = $(e.target);
+																						 if (! $clicked.parents().hasClass("leftUserDrop"))
+																							 $(".leftUser").slideUp(200);
+																					 });
+	
+	
+																					 //===== Tooltips =====//
+
+																					 $('.tipN').tipsy({gravity: 'n',fade: true, html:true});
+																					 $('.tipS').tipsy({gravity: 's',fade: true, html:true});
+																					 $('.tipW').tipsy({gravity: 'w',fade: true, html:true});
+																					 $('.tipE').tipsy({gravity: 'e',fade: true, html:true});
+	
+	
+																					 //===== Calendar =====//
+	
+																				   
+																					 //===== Spinner options =====//
+	
+																					 var itemList = [
+																						 {url: "http://ejohn.org", title: "John Resig"},
+																						 {url: "http://bassistance.de/", title: "J&ouml;rn Zaefferer"},
+																						 {url: "http://snook.ca/jonathan/", title: "Jonathan Snook"},
+																						 {url: "http://rdworth.org/", title: "Richard Worth"},
+																						 {url: "http://www.paulbakaus.com/", title: "Paul Bakaus"},
+																						 {url: "http://www.yehudakatz.com/", title: "Yehuda Katz"},
+																						 {url: "http://www.azarask.in/", title: "Aza Raskin"},
+																						 {url: "http://www.karlswedberg.com/", title: "Karl Swedberg"},
+																						 {url: "http://scottjehl.com/", title: "Scott Jehl"},
+																						 {url: "http://jdsharp.us/", title: "Jonathan Sharp"},
+																						 {url: "http://www.kevinhoyt.org/", title: "Kevin Hoyt"},
+																						 {url: "http://www.codylindley.com/", title: "Cody Lindley"},
+																						 {url: "http://malsup.com/jquery/", title: "Mike Alsup"}
+																					 ];
+
+																					 var opts = {
+																						 's1': {decimals:2},
+																						 's2': {stepping: 0.25},
+																						 's3': {currency: '$'},
+																						 's4': {},
+																						 's5': {
+																							 //
+			// Two methods of adding external items to the spinner
+			//
+			// method 1: on initalisation call the add method directly and format html manually
+																							 init: function(e, ui) {
+																								 for (var i=0; i<itemList.length; i++) {
+																									 ui.add('<a href="'+ itemList[i].url +'" target="_blank">'+ itemList[i].title +'</a>');
+																								 }
+																							 },
+
+																							 // method 2: use the format and items options in combination
+																							 format: '<a href="%(url)" target="_blank">%(title)</a>',
+																							 items: itemList
+																						 }
+																					 };
+
+																					 for (var n in opts)
+																						 $("#"+n).spinner(opts[n]);
+
+																					 $("button").click(function(e){
+																						 var ns = $(this).attr('id').match(/(s\d)\-(\w+)$/);
+																						 if (ns != null)
+																							 $('#'+ns[1]).spinner( (ns[2] == 'create') ? opts[ns[1]] : ns[2]);
+																					 });
+	
+
+
+																					 //===== jQuery UI dialog =====//
+	
+																					 $('#dialog').dialog({
+																						 autoOpen: false,
+																						 width: 400,
+																						 buttons: {
+																							 "Gotcha": function () {
+																								 $(this).dialog("close");
+																							 },
+																							 "Cancel": function () {
+																								 $(this).dialog("close");
+																							 }
+																						 }
+																					 });
+	
+																					 // Dialog Link
+																					 $('#dialog_open').click(function () {
+																						 $('#dialog').dialog('open');
+																						 return false;
+																					 });
+	
+																					 // Dialog
+																					 $('#formDialog').dialog({
+																						 autoOpen: false,
+																						 width: 400,
+																						 buttons: {
+																							 "Nice stuff": function () {
+																								 $(this).dialog("close");
+																							 },
+																							 "Cancel": function () {
+																								 $(this).dialog("close");
+																							 }
+																						 }
+																					 });
+	
+																					 // Dialog Link
+																					 $('#formDialog_open').click(function () {
+																						 $('#formDialog').dialog('open');
+																						 return false;
+																					 });
+	
+																					 // Dialog
+																					 $('#customDialog').dialog({
+																						 autoOpen: false,
+																						 width: 650,
+																						 buttons: {
+																							 "Very cool!": function () {
+																								 $(this).dialog("close");
+																							 },
+																							 "Cancel": function () {
+																								 $(this).dialog("close");
+																							 }
+																						 }
+																					 });
+	
+																					 // Dialog Link
+																					 $('#customDialog_open').click(function () {
+																						 $('#customDialog').dialog('open');
+																						 return false;
+																					 });
+
+	
+	
+																					 //===== Vertical sliders =====//
+	
+																					 $( "#eq > span" ).each(function() {
+																						 // read initial values from markup and remove that
+																						 var value = parseInt( $( this ).text(), 10 );
+																						 $( this ).empty().slider({
+																							 value: value,
+																							 range: "min",
+																							 animate: true,
+																							 orientation: "vertical"
+																						 });
+																					 });
+	
+	
+																					 //===== Modal =====//
+	
+																					 $('#dialog-modal').dialog({
+																						 autoOpen: false, 
+																						 width: 400,
+																						 modal: true,
+																						 buttons: {
+																							 "Yep!": function() {
+																								 $( this ).dialog( "close" );
+																							 }
+																						 }
+																					 });
+		
+																					 $('#modal_open').click(function () {
+																						 $('#dialog-modal').dialog('open');
+																						 return false;
+																					 });
+	
+	
+																					 //===== jQuery UI stuff =====//
+	
+																					 // default mode
+																				   /*  $('#progress1').anim_progressbar();*/
+	
+																					 // from second #5 till 15
+																					 var iNow = new Date().setTime(new Date().getTime() + 5 * 1000); // now plus 5 secs
+																					 var iEnd = new Date().setTime(new Date().getTime() + 15 * 1000); // now plus 15 secs
+																				   /*  $('#progress2').anim_progressbar({start: iNow, finish: iEnd, interval: 1});*/
+	
+																					 // Progressbar
+																					 $("#progress").progressbar({
+																						 value: 80
+																					 });
+	
+																					 // Modal Link
+																					 $('#modal_link').click(function () {
+																						 $('#dialog-message').dialog('open');
+																						 return false;
+																					 });
+	
+																					 // Datepicker
+																					 $('.inlinedate').datepicker({
+																						 inline: true,
+																						 showOtherMonths:true
+																					 });
+	
+																					 $( ".datepicker" ).datepicker({ 
+																						 defaultDate: +7,
+																						 showOtherMonths:true,
+																						 autoSize: true,
+																						 appendText: '(dd-mm-yyyy)',
+																						 dateFormat: 'dd-mm-yy'
+																					 });	
+	
+																					 $(function() {
+																						 var dates = $( "#fromDate, #toDate" ).datepicker({
+																							 defaultDate: "+1w",
+																							 changeMonth: false,
+																							 showOtherMonths:true,
+																							 numberOfMonths: 3,
+																							 onSelect: function( selectedDate ) {
+																								 var option = this.id == "fromDate" ? "minDate" : "maxDate",
+																									 instance = $( this ).data( "datepicker" ),
+																									 date = $.datepicker.parseDate(
+																										 instance.settings.dateFormat ||
+																											 $.datepicker._defaults.dateFormat,
+																										 selectedDate, instance.settings );
+																								 dates.not( this ).datepicker( "option", option, date );
+																							 }
+																						 });
+																					 });
+	
+	
+																					 $( ".uSlider" ).slider(); /* Usual slider */
+	
+	
+																					 $( ".uRange" ).slider({ /* Range slider */
+																						 range: true,
+																						 min: 0,
+																						 max: 500,
+																						 values: [ 75, 300 ],
+																						 slide: function( event, ui ) {
+																							 $( "#rangeAmount" ).val( "$" + ui.values[ 0 ] + " - $" + ui.values[ 1 ] );
+																						 }
+																					 });
+																					 $( "#rangeAmount" ).val( "$" + $( ".uRange" ).slider( "values", 0 ) +" - $" + $( ".uRange" ).slider( "values", 1 ));
+	
+
+																					 $( ".uMin" ).slider({ /* Slider with minimum */
+																						 range: "min",
+																						 value: 37,
+																						 min: 1,
+																						 max: 700,
+																						 slide: function( event, ui ) {
+																							 $( "#minRangeAmount" ).val( "$" + ui.value );
+																						 }
+																					 });
+																					 $( "#minRangeAmount" ).val( "$" + $( ".uMin" ).slider( "value" ) );
+
+
+																					 $( ".uMax" ).slider({ /* Slider with maximum */
+																						 range: "max",
+																						 min: 1,
+																						 max: 100,
+																						 value: 20,
+																						 slide: function( event, ui ) {
+																							 $( "#maxRangeAmount" ).val( ui.value );
+																						 }
+																					 });
+																					 $( "#maxRangeAmount" ).val( $( ".uMax" ).slider( "value" ) );	
+
+
+
+
+																					 //===== Add class on #content resize. Needed for responsive grid =====//
+	
+																					 $('#content').resize(function () {
+																						 var width = $(this).width();
+																						 if (width < 769) {
+																							 $(this).addClass('under');
+																						 }
+																						 else { $(this).removeClass('under') }
+																					 }).resize(); // Run resize on window load
+	
+	
+																					 //===== Button for showing up sidebar on iPad portrait mode. Appears on right top =====//
+				
+																					 $("ul.userNav li a.sidebar").click(function() { 
+																						 $(".secNav").toggleClass('display');
+																					 });
+
+
+																					 //===== Form elements styling =====//
+	
+																					 $("select, .check, .check :checkbox, input:radio, input:file").uniform();
+
+																					 // Sys.WebForms.PageRequestManager.getInstance().add_pageLoaded(("select, .check, .check :checkbox, input:radio, input:file").uniform());
+																				 }
+															  //Sys.WebForms.PageRequestManager.getInstance().add_endRequest
+				;
+				//$(document).ready(function () {
+
+				//    function setTotalNotification(totalNotif) {
+				//        console.log(totalNotif);
+				//        $("#messages").html("<p> Total Notif:" + totalNotif + "</p>");
+				//    }
+
+				//    var hub = $.connection.notificationHub;
+
+				//    //Client Call
+				//    hub.client.broadcaastNotif = function (totalNotif) {
+				//        alert(totalNotif)
+				//        setTotalNotification(totalNotif)
+				//    };
+
+
+				//    //$.connection.hub.start().done(function () { });
+
+				//    $.connection.hub.start()
+				//        .done(function () {
+				//            console.log("Hub Connected!");
+
+				//            //Server Call
+				//            hub.server.getNotification();
+
+				//        })
+				//        .fail(function () {
+				//            console.log("Could not Connect!");
+				//        });
+				//});
+			</script>
+			<div id="messages"></div>
+			 <script type="text/javascript">
+				 $(document).ready(function () {
+                     var hub = $.connection.notificationHub;
+					 $.connection.hub.start()
+                         .done(function () {
+                             //console.log("Hub Connected!");
+                            // console.log(hub.client);
+                             //Server Call
+                             // hub.server.getNotification();
+
+                             //hub.server.getNotificationtotalNo().done(function (x) {
+                             //    console.log(x, "from start")
+                             //});
+                             hub.client.broadcaastNotifNo = function (Notif) {
+
+
+                             };
+                             //  console.log(hub.server)
+                             //hub.server.getonlineuser().then((x) => {
+                             //    console.log(x);
+                             //})
+
+                         })
+                         .fail(function () {
+                             console.log("Could not Connect!");
+                         });
+					 function setNotification(Notif) {
+						 //console.log(totalNotif);
+						 //$("#messages").html("<p> Total Notif:" + totalNotif + "</p>");
+						 let messages = `<p>${Notif.Details}</p><p>${new Date(Notif.Date).toDateString()}</p>`
+						 $.jGrowl(messages, { header: Notif.Title, position: 'bottom-right', life: 10000 });
+						// console.log(Notif)
+                         Push.create(Notif.Title, {
+                             body: Notif.Details,
+                             icon: '../assets/images/iti-logo30x30.png',
+                             link: '/#',
+                             timeout: 4000,
+                             onClick: function () {
+                                 console.log("Fired!");
+                                 window.focus();
+                                 this.close();
+                             },
+                             vibrate: [200, 100, 200, 100, 200, 100, 200]
+                         });
+					 }
+
+					
+
+					 //Client Call
+					 hub.client.broadcaastNotif = function (Notif) {
+					   
+						 setNotification(Notif)
+                         hub.client.broadcaastNotifNo = function (Notif) {
+                             if (Notif == 0) {
+                                 $('.breadLinks').hide();
+                             } else {
+                                 $('.breadLinks').show();
+                                 $('#notificationCount').html(Notif)
+
+                             }
+
+                             // alert(Notif)
+                         };
+					 };
+					 hub.client.broadcaastNotifNo = function (Notif) {
+                         console.log(Notif)
+						 if (Notif == 0) {
+							 $('.breadLinks').hide();
+						 } else {
+							 $('.breadLinks').show();
+							 $('#notificationCount').html(Notif)
+
+                         }
+						
+						// alert(Notif)
+					 };
+
+					 //$.connection.hub.start().done(function () { });
+
+					
+					 
+				 });
+				 function getNotification() {
+                     var hub = $.connection.notificationHub;
+					 $.connection.hub.start().done(function () {
+                         hub.client.broadcaastNotifNo = function (Notif) {
+                             if (Notif == 0) {
+                                 $('.breadLinks').hide();
+                             } else {
+                                 $('.breadLinks').show();
+                                 $('#notificationCount').html(Notif)
+
+                             }
+
+                             // alert(Notif)
+                         };
+                         hub.server.getNotification().done(function (data) {
+                             let notificationdata = JSON.parse(data);
+                             $("#notificationTitel").nextAll('li').remove(); //rempve all notification
+                             notificationdata.forEach(function (item) {
+                                 $("#notifecationdata").append(`<li><a href="#">${item.Details} <p style="color:#3A87AD;">${new Date(item.Date).toDateString()}</p> </a></li>`);
+							 })
+                            
+						 });
+					 });
+					
+                    
+				 }
+				 function clearNotification() {
+                     var hub = $.connection.notificationHub;
+					 $.connection.hub.start().done(function () {
+						 hub.server.clearNotification();
+                         hub.client.broadcaastNotifNo = function (Notif) {
+                             if (Notif == 0) {
+                                 $('.breadLinks').hide();
+                             } else {
+                                 $('.breadLinks').show();
+                                 $('#notificationCount').html(Notif)
+
+                             }
+
+                             // alert(Notif)
+                         };
+					 });
+					 
+					
+                     
+				 }    </script>
+         
+		 
+			<script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('ctl00$ToolkitScriptManager1', 'form11', ['tctl00$ContentPlaceHolder1$UpdatePanel1','ContentPlaceHolder1_UpdatePanel1','tctl00$ContentPlaceHolder1$UpdatePanel2','ContentPlaceHolder1_UpdatePanel2'], [], [], 90, 'ctl00');
+//]]>
+</script>
+
+			
+    
+	
+	<script src="../assets/js/files/calendarscript.js" type="text/javascript"></script>
+	<style>
+		#external-events {
+		float: left;
+		padding: 0 10px;
+		border: 1px solid #ccc;
+		background: #eee;
+		text-align: left;
+	}
+		
+	#external-events h4 {
+		font-size: 16px;
+		margin-top: 0;
+		padding-top: 1em;
+	}
+		
+	.external-event { /* try to mimick the look of a real event */
+		margin: 10px 0;
+		padding: 2px 4px;
+		background: #3366CC;
+		color: #fff;
+		font-size: .85em;
+		cursor: pointer;
+	}
+		
+	#external-events p {
+		margin: 1.5em 0;
+		font-size: 11px;
+		color: #666;
+	}
+		
+	#external-events p input {
+		margin: 0;
+		vertical-align: middle;
+	}
+	.ui-dialog-titlebar-close{
+	   position: absolute;
+	right: 6px;
+	top: 15%;
+	width: 19px;
+	margin: -10px 0 0 0;
+	padding: 1px;
+	height: 18px;
+	}
+	.ui-dialog-titlebar-close:hover{
+		padding: 1px;
+	background: #fafafa;
+	}
+	.fc-event-title{
+		
+	padding-right: 22px;
+
+	}
+	</style>
+	<div id="ContentPlaceHolder1_UpdatePanel1">
+			
+	<div class="whead">
+		<div class="widget grid12">
+		<div align="center" style="padding: 7px 16px;margin-right: auto;">
+			<label style="margin-right: 5px;">Filter :</label>
+						<span class="label" style="background-color:#3A87AD;cursor: pointer;" onclick="filterSesstion('rgb(58, 135, 173)')">Lecture</span>
+						<span class="label label-success" style="margin-left: 10px;background-color:#dda90c;cursor: pointer;" onclick="filterSesstion('rgb(221, 169, 12)')">Lab</span>
+						<span class="label label-warning" style="margin-left: 10px;background-color:#fd7e14;cursor: pointer;" onclick="filterSesstion('rgb(253, 126, 20)')">Soft Skills</span>
+						<span class="label label-important" style="margin-left: 10px;background-color:#28a745;cursor: pointer;" onclick="filterSesstion('rgb(40, 167, 69)')">Business Session</span>
+						<span class="label label-info" style="margin-left: 10px;background-color:#6f42c1;cursor: pointer;" onclick="filterSesstion('rgb(111, 66, 193)')">Workshop Lecture</span>
+						<span class="label label-inverse" style="margin-left: 10px;background-color:#e83e8c;cursor: pointer;" onclick="filterSesstion('rgb(232, 62, 140)')">Workshop Lab</span>
+						<span class="label label-inverse" style="margin-left: 10px;background-color:#dc3545;cursor: pointer;" onclick="filterSesstion('rgb(220, 53, 69)')">Empty Session</span>
+					<span class="label " style="margin-left: 10px; cursor: pointer;" onclick="clearFilter()">clear Filter</span>
+			</div>
+		  <div class="clear"></div>
+	</div>
+	</div>		  
+<div class="fluid">
+	
+		  <div class="widget grid2">
+			
+				<div class="whead "><h6>Course </h6><div class="clear"></div></div>
+			  <div class="formRow searchDrop">
+				  
+				  
+ <div>
+					  <label>
+						Total Track Budget :</label>
+					   <label class="red">
+						   <span id="ContentPlaceHolder1_lblTrackBudget" style="font-size:Large;">0</span>
+						   </label>
+			  </div>
+				   <div>
+					  <label>
+						 Current Track Budget :</label>
+					   <label class="red">
+						   <span id="ContentPlaceHolder1_lblCurrentTrackBudget" style="font-size:Large;">0</span>
+						   </label>
+			  </div>
+				   <div>
+					  <label>
+						 Remaining Track Budget :</label>
+					   <label class="red">
+						   <span id="ContentPlaceHolder1_lblRemainingTrackBudget" style="font-size:Large;">0</span>
+						   </label>
+			  </div>
+			  <div id="ContentPlaceHolder1_divProgram" class=" searchDrop">
+					  <label>
+						  Program :</label>
+					  <div class="selector" id="uniform-ContentPlaceHolder1_ddlProgram"><span>Professional Training Program</span><select name="ctl00$ContentPlaceHolder1$ddlProgram" onchange="javascript:setTimeout('__doPostBack(\'ctl00$ContentPlaceHolder1$ddlProgram\',\'\')', 0)" id="ContentPlaceHolder1_ddlProgram" data-placeholder="Choose Program..." class="select chzn-done" style="width: 150px; display: none; opacity: 0;">
+	<option value=""></option>
+	<option selected="selected" value="4">Professional Training Program</option>
+	<option value="8">Summer Training Program (Afaq)</option>
+	<option value="9">Intensive Training Program </option>
+	<option value="11">Artificial intelligence Professional Training Program</option>
+	<option value="15">Added Value Code Camp</option>
+
+</select></div><div id="ContentPlaceHolder1_ddlProgram_chzn" class="chzn-container chzn-container-single" style="width: 150px;"><a href="javascript:void(0)" class="chzn-single"><span>Professional Training Program</span><div><b></b></div></a><div class="chzn-drop" style="left: -9000px; width: 148px; top: 29px;"><div class="chzn-search"><input type="text" autocomplete="off" style="width: 124px;"></div><ul class="chzn-results"><li id="ContentPlaceHolder1_ddlProgram_chzn_o_1" class="active-result result-selected" style="">Professional Training Program</li><li id="ContentPlaceHolder1_ddlProgram_chzn_o_2" class="active-result" style="">Summer Training Program (Afaq)</li><li id="ContentPlaceHolder1_ddlProgram_chzn_o_3" class="active-result" style="">Intensive Training Program </li><li id="ContentPlaceHolder1_ddlProgram_chzn_o_4" class="active-result" style="">Artificial intelligence Professional Training Program</li><li id="ContentPlaceHolder1_ddlProgram_chzn_o_5" class="active-result" style="">Added Value Code Camp</li></ul></div></div>
+			  </div>
+			  <div id="ContentPlaceHolder1_divIntake" class=" searchDrop">
+					  <label>
+						  Intake :</label>
+					 <div class="selector" id="uniform-ContentPlaceHolder1_ddlIntake"><span>Intake 47</span><select name="ctl00$ContentPlaceHolder1$ddlIntake" onchange="javascript:setTimeout('__doPostBack(\'ctl00$ContentPlaceHolder1$ddlIntake\',\'\')', 0)" id="ContentPlaceHolder1_ddlIntake" data-placeholder="Choose Intake..." class="select chzn-done" style="width: 150px; display: none; opacity: 0;">
+	<option value=""></option>
+	<option selected="selected" value="75">Intake 47</option>
+
+</select></div><div id="ContentPlaceHolder1_ddlIntake_chzn" class="chzn-container chzn-container-single" style="width: 150px;"><a href="javascript:void(0)" class="chzn-single"><span>Intake 47</span><div><b></b></div></a><div class="chzn-drop" style="left: -9000px; width: 148px; top: 29px;"><div class="chzn-search"><input type="text" autocomplete="off" style="width: 124px;"></div><ul class="chzn-results"><li id="ContentPlaceHolder1_ddlIntake_chzn_o_1" class="active-result result-selected" style="">Intake 47</li></ul></div></div>
+				  <label class="red">
+						   
+						   </label>
+			  </div>
+			  
+				  <div id="ContentPlaceHolder1_divbranch">
+					  
+					  <label>
+						  Branch :</label>
+					  <div class="selector" id="uniform-ContentPlaceHolder1_ddlSearchBranch"><span>Mansoura</span><select name="ctl00$ContentPlaceHolder1$ddlSearchBranch" onchange="javascript:setTimeout('__doPostBack(\'ctl00$ContentPlaceHolder1$ddlSearchBranch\',\'\')', 0)" id="ContentPlaceHolder1_ddlSearchBranch" tabindex="-1" class="select chzn-done" style="width: 150px; display: none; opacity: 0;">
+	<option value=""></option>
+	<option value="1">Smart Village</option>
+	<option value="7">Alex</option>
+	<option value="8">Assuit</option>
+	<option selected="selected" value="9">Mansoura</option>
+	<option value="10">Ismailia</option>
+	<option value="11">NasrCity</option>
+	<option value="13">Banha</option>
+	<option value="83">قليوب</option>
+	<option value="85">Monufia</option>
+	<option value="86">Tanta</option>
+	<option value="87">المحلة الكبرى</option>
+	<option value="88">Damanhour</option>
+	<option value="89">المنصورة</option>
+	<option value="90">الأقصر</option>
+	<option value="91">البر الغربى</option>
+	<option value="92">القرنة</option>
+	<option value="93">الطود</option>
+	<option value="94">الطود/العديسات قبلى</option>
+	<option value="95">الطود/العديسات قبلى/نجع خميس</option>
+	<option value="96">الطود/منشية النوبة</option>
+	<option value="97">إسنا</option>
+	<option value="98">فرع المعهد</option>
+	<option value="99">Zagazig</option>
+	<option value="100">فاقوس</option>
+	<option value="101">أسيوط</option>
+	<option value="102">ديروط</option>
+	<option value="103">القرية الذكية</option>
+	<option value="104">Damietta</option>
+	<option value="105">كفر الشيخ</option>
+	<option value="106">Menia</option>
+	<option value="107">PortSaid</option>
+	<option value="108">Aswan</option>
+	<option value="109">كوم امبو</option>
+	<option value="110">نصر النوبة</option>
+	<option value="111">ابو سمبل</option>
+	<option value="112">الإسماعيلية</option>
+	<option value="113">فايد</option>
+	<option value="114">التل الكبير</option>
+	<option value="115">القنطرة شرق</option>
+	<option value="116">Beni-Suef</option>
+	<option value="118">الفيوم</option>
+	<option value="119">طنطا</option>
+	<option value="120">المحلة الكبرى</option>
+	<option value="121">الجيزة</option>
+	<option value="122">الغردقة</option>
+	<option value="123">سفاجا</option>
+	<option value="124">القصير</option>
+	<option value="125">شلاتين</option>
+	<option value="126">حلايب</option>
+	<option value="127">ابو رماد</option>
+	<option value="128">Qena</option>
+	<option value="129">نجع حمادى</option>
+	<option value="130">قوص</option>
+	<option value="131">الطور</option>
+	<option value="132">شرم الشيخ</option>
+	<option value="133">دهب</option>
+	<option value="134">نويبع</option>
+	<option value="135">وادى فيران</option>
+	<option value="136">رأس سدر</option>
+	<option value="137">ابو زنيمة</option>
+	<option value="138">ابو رديس</option>
+	<option value="139">سانت كاترين</option>
+	<option value="140">Arish</option>
+	<option value="141">بئر العبد</option>
+	<option value="142">بئر العبد/قاطية</option>
+	<option value="143">الحسنة</option>
+	<option value="144">نخل</option>
+	<option value="145">السويس</option>
+	<option value="146">Sohag</option>
+	<option value="147">الخارجة</option>
+	<option value="148">الداخلة</option>
+	<option value="149">مرسى مطروح</option>
+	<option value="150">سيوه</option>
+	<option value="151">السلوم</option>
+	<option value="152">الحمام</option>
+	<option value="154">مرسي علم</option>
+	<option value="155">إدفو</option>
+	<option value="156">دراو</option>
+	<option value="157">الضبعه</option>
+	<option value="158">الفرافره</option>
+	<option value="159">جامعة القاهره</option>
+	<option value="160">جامعة حلوان</option>
+	<option value="161">الاكاديميه البحريه</option>
+	<option value="167">جامعة بدر</option>
+	<option value="168">New Capital</option>
+	<option value="169">Cairo University</option>
+	<option value="170">Fayoum Branch</option>
+	<option value="171">New_Valley</option>
+	<option value="172">الشيخ زويد</option>
+
+</select></div><div id="ContentPlaceHolder1_ddlSearchBranch_chzn" class="chzn-container chzn-container-single" style="width: 150px;"><a href="javascript:void(0)" class="chzn-single" tabindex="1"><span>Mansoura</span><div><b></b></div></a><div class="chzn-drop" style="left: -9000px; width: 148px; top: 29px;"><div class="chzn-search"><input type="text" autocomplete="off" tabindex="-1" style="width: 124px;"></div><ul class="chzn-results"><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_1" class="active-result" style="">Smart Village</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_2" class="active-result" style="">Alex</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_3" class="active-result" style="">Assuit</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_4" class="active-result result-selected" style="">Mansoura</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_5" class="active-result" style="">Ismailia</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_6" class="active-result" style="">NasrCity</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_7" class="active-result" style="">Banha</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_8" class="active-result" style="">قليوب</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_9" class="active-result" style="">Monufia</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_10" class="active-result" style="">Tanta</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_11" class="active-result" style="">المحلة الكبرى</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_12" class="active-result" style="">Damanhour</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_13" class="active-result" style="">المنصورة</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_14" class="active-result" style="">الأقصر</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_15" class="active-result" style="">البر الغربى</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_16" class="active-result" style="">القرنة</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_17" class="active-result" style="">الطود</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_18" class="active-result" style="">الطود/العديسات قبلى</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_19" class="active-result" style="">الطود/العديسات قبلى/نجع خميس</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_20" class="active-result" style="">الطود/منشية النوبة</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_21" class="active-result" style="">إسنا</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_22" class="active-result" style="">فرع المعهد</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_23" class="active-result" style="">Zagazig</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_24" class="active-result" style="">فاقوس</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_25" class="active-result" style="">أسيوط</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_26" class="active-result" style="">ديروط</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_27" class="active-result" style="">القرية الذكية</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_28" class="active-result" style="">Damietta</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_29" class="active-result" style="">كفر الشيخ</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_30" class="active-result" style="">Menia</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_31" class="active-result" style="">PortSaid</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_32" class="active-result" style="">Aswan</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_33" class="active-result" style="">كوم امبو</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_34" class="active-result" style="">نصر النوبة</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_35" class="active-result" style="">ابو سمبل</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_36" class="active-result" style="">الإسماعيلية</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_37" class="active-result" style="">فايد</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_38" class="active-result" style="">التل الكبير</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_39" class="active-result" style="">القنطرة شرق</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_40" class="active-result" style="">Beni-Suef</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_41" class="active-result" style="">الفيوم</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_42" class="active-result" style="">طنطا</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_43" class="active-result" style="">المحلة الكبرى</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_44" class="active-result" style="">الجيزة</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_45" class="active-result" style="">الغردقة</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_46" class="active-result" style="">سفاجا</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_47" class="active-result" style="">القصير</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_48" class="active-result" style="">شلاتين</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_49" class="active-result" style="">حلايب</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_50" class="active-result" style="">ابو رماد</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_51" class="active-result" style="">Qena</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_52" class="active-result" style="">نجع حمادى</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_53" class="active-result" style="">قوص</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_54" class="active-result" style="">الطور</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_55" class="active-result" style="">شرم الشيخ</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_56" class="active-result" style="">دهب</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_57" class="active-result" style="">نويبع</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_58" class="active-result" style="">وادى فيران</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_59" class="active-result" style="">رأس سدر</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_60" class="active-result" style="">ابو زنيمة</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_61" class="active-result" style="">ابو رديس</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_62" class="active-result" style="">سانت كاترين</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_63" class="active-result" style="">Arish</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_64" class="active-result" style="">بئر العبد</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_65" class="active-result" style="">بئر العبد/قاطية</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_66" class="active-result" style="">الحسنة</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_67" class="active-result" style="">نخل</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_68" class="active-result" style="">السويس</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_69" class="active-result" style="">Sohag</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_70" class="active-result" style="">الخارجة</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_71" class="active-result" style="">الداخلة</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_72" class="active-result" style="">مرسى مطروح</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_73" class="active-result" style="">سيوه</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_74" class="active-result" style="">السلوم</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_75" class="active-result" style="">الحمام</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_76" class="active-result" style="">مرسي علم</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_77" class="active-result" style="">إدفو</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_78" class="active-result" style="">دراو</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_79" class="active-result" style="">الضبعه</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_80" class="active-result" style="">الفرافره</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_81" class="active-result" style="">جامعة القاهره</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_82" class="active-result" style="">جامعة حلوان</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_83" class="active-result" style="">الاكاديميه البحريه</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_84" class="active-result" style="">جامعة بدر</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_85" class="active-result" style="">New Capital</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_86" class="active-result" style="">Cairo University</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_87" class="active-result" style="">Fayoum Branch</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_88" class="active-result" style="">New_Valley</li><li id="ContentPlaceHolder1_ddlSearchBranch_chzn_o_89" class="active-result" style="">الشيخ زويد</li></ul></div></div>
+				  </div>
+				  <div>
+					  <label>
+						  Track :</label><div class="selector" id="uniform-ContentPlaceHolder1_DDLTrack"><span>AI and Machine Learning - Ai</span><select name="ctl00$ContentPlaceHolder1$DDLTrack" onchange="javascript:setTimeout('__doPostBack(\'ctl00$ContentPlaceHolder1$DDLTrack\',\'\')', 0)" id="ContentPlaceHolder1_DDLTrack" class="select chzn-done" placeholder="Teack Name" style="width: 150px; display: none; opacity: 0;">
+	<option selected="selected" value=" "> </option>
+	<option value="8971">AI and Machine Learning - Ai</option>
+
+</select></div><div id="ContentPlaceHolder1_DDLTrack_chzn" class="chzn-container chzn-container-single" style="width: 150px;"><a href="javascript:void(0)" class="chzn-single"><span>AI and Machine Learning - Ai</span><div><b></b></div></a><div class="chzn-drop" style="left: -9000px; width: 148px; top: 29px;"><div class="chzn-search"><input type="text" autocomplete="off" style="width: 124px;"></div><ul class="chzn-results"><li id="ContentPlaceHolder1_DDLTrack_chzn_o_1" class="active-result result-selected" style="">AI and Machine Learning - Ai</li></ul></div></div>
+					  </div>
+				  <table id="ContentPlaceHolder1_RadioButtonListCourslist">
+	<tbody><tr>
+		<td><div class="radio" id="uniform-ContentPlaceHolder1_RadioButtonListCourslist_0"><span class="checked"><input id="ContentPlaceHolder1_RadioButtonListCourslist_0" type="radio" name="ctl00$ContentPlaceHolder1$RadioButtonListCourslist" value="1" checked="checked" style="opacity: 0;"></span></div><label for="ContentPlaceHolder1_RadioButtonListCourslist_0">Lecture</label></td>
+	</tr><tr>
+		<td class="noBorderB"><div class="radio" id="uniform-ContentPlaceHolder1_RadioButtonListCourslist_1"><span><input id="ContentPlaceHolder1_RadioButtonListCourslist_1" type="radio" name="ctl00$ContentPlaceHolder1$RadioButtonListCourslist" value="2" onclick="javascript:setTimeout('__doPostBack(\'ctl00$ContentPlaceHolder1$RadioButtonListCourslist$1\',\'\')', 0)" style="opacity: 0;"></span></div><label for="ContentPlaceHolder1_RadioButtonListCourslist_1">Lab</label></td>
+	</tr>
+</tbody></table>
+				  <div class="clear">
+				  </div>
+			  </div>
+
+				<div id="external-events" style="overflow: scroll; height: 500px;">
+			
+			</div>
+
+				</div>
+    <div class="widget grid10">
+
+        <div class="whead" style="display: flex;">
+            <h6>Calendar </h6>
+			
+            <div class="clear"></div>
+			
+        </div>
+		
+        <div id="calendar" class="fc"><table class="fc-header" style="width:100%"><tbody><tr><td class="fc-header-left"><span class="fc-button fc-button-prev fc-state-default fc-corner-left"><span class="fc-button-inner"><span class="fc-button-content"></span><span class="fc-button-effect"><span></span></span></span></span><span class="fc-button fc-button-next fc-state-default fc-corner-right"><span class="fc-button-inner"><span class="fc-button-content"></span><span class="fc-button-effect"><span></span></span></span></span></td><td class="fc-header-center"><span class="fc-header-title"><h2>December 2026</h2></span></td><td class="fc-header-right"><span class="fc-button fc-button-month fc-state-default fc-corner-left fc-state-active"><span class="fc-button-inner"><span class="fc-button-content">month</span><span class="fc-button-effect"><span></span></span></span></span><span class="fc-button fc-button-basicWeek fc-state-default fc-corner-right"><span class="fc-button-inner"><span class="fc-button-content">week</span><span class="fc-button-effect"><span></span></span></span></span></td></tr></tbody></table><div class="fc-content" style="position: relative; min-height: 1px;"><div class="fc-view fc-view-month fc-cols" style="position: relative;" unselectable="on"><table class="fc-border-separate" style="width:100%" cellspacing="0"><thead><tr class="fc-first fc-last"><th class="fc-sun fc-widget-header fc-first" style="width: 129px;">Sun</th><th class="fc-mon fc-widget-header" style="width: 128px;">Mon</th><th class="fc-tue fc-widget-header" style="width: 128px;">Tue</th><th class="fc-wed fc-widget-header" style="width: 128px;">Wed</th><th class="fc-thu fc-widget-header" style="width: 128px;">Thu</th><th class="fc-fri fc-widget-header" style="width: 128px;">Fri</th><th class="fc-sat fc-widget-header fc-last">Sat</th></tr></thead><tbody><tr class="fc-week0 fc-first"><td class="fc-sun fc-widget-content fc-day0 fc-first fc-other-month"><div style="min-height: 108px;"><div class="fc-day-number">29</div><div class="fc-day-content"><div style="position: relative; height: 0px;">&nbsp;</div></div></div></td><td class="fc-mon fc-widget-content fc-day1 fc-other-month"><div><div class="fc-day-number">30</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td><td class="fc-tue fc-widget-content fc-day2"><div><div class="fc-day-number">1</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td><td class="fc-wed fc-widget-content fc-day3"><div><div class="fc-day-number">2</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td><td class="fc-thu fc-widget-content fc-day4"><div><div class="fc-day-number">3</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td><td class="fc-fri fc-widget-content fc-day5"><div><div class="fc-day-number">4</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td><td class="fc-sat fc-widget-content fc-day6 fc-last"><div><div class="fc-day-number">5</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td></tr><tr class="fc-week1"><td class="fc-sun fc-widget-content fc-day7 fc-first"><div style="min-height: 108px;"><div class="fc-day-number">6</div><div class="fc-day-content"><div style="position: relative; height: 0px;">&nbsp;</div></div></div></td><td class="fc-mon fc-widget-content fc-day8"><div><div class="fc-day-number">7</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td><td class="fc-tue fc-widget-content fc-day9"><div><div class="fc-day-number">8</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td><td class="fc-wed fc-widget-content fc-day10"><div><div class="fc-day-number">9</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td><td class="fc-thu fc-widget-content fc-day11"><div><div class="fc-day-number">10</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td><td class="fc-fri fc-widget-content fc-day12"><div><div class="fc-day-number">11</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td><td class="fc-sat fc-widget-content fc-day13 fc-last"><div><div class="fc-day-number">12</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td></tr><tr class="fc-week2"><td class="fc-sun fc-widget-content fc-day14 fc-first"><div style="min-height: 108px;"><div class="fc-day-number">13</div><div class="fc-day-content"><div style="position: relative; height: 0px;">&nbsp;</div></div></div></td><td class="fc-mon fc-widget-content fc-day15"><div><div class="fc-day-number">14</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td><td class="fc-tue fc-widget-content fc-day16"><div><div class="fc-day-number">15</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td><td class="fc-wed fc-widget-content fc-day17"><div><div class="fc-day-number">16</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td><td class="fc-thu fc-widget-content fc-day18 fc-state-highlight fc-today"><div><div class="fc-day-number">17</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td><td class="fc-fri fc-widget-content fc-day19"><div><div class="fc-day-number">18</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td><td class="fc-sat fc-widget-content fc-day20 fc-last"><div><div class="fc-day-number">19</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td></tr><tr class="fc-week3"><td class="fc-sun fc-widget-content fc-day21 fc-first"><div style="min-height: 108px;"><div class="fc-day-number">20</div><div class="fc-day-content"><div style="position: relative; height: 0px;">&nbsp;</div></div></div></td><td class="fc-mon fc-widget-content fc-day22"><div><div class="fc-day-number">21</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td><td class="fc-tue fc-widget-content fc-day23"><div><div class="fc-day-number">22</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td><td class="fc-wed fc-widget-content fc-day24"><div><div class="fc-day-number">23</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td><td class="fc-thu fc-widget-content fc-day25"><div><div class="fc-day-number">24</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td><td class="fc-fri fc-widget-content fc-day26"><div><div class="fc-day-number">25</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td><td class="fc-sat fc-widget-content fc-day27 fc-last"><div><div class="fc-day-number">26</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td></tr><tr class="fc-week4"><td class="fc-sun fc-widget-content fc-day28 fc-first"><div style="min-height: 108px;"><div class="fc-day-number">27</div><div class="fc-day-content"><div style="position: relative; height: 0px;">&nbsp;</div></div></div></td><td class="fc-mon fc-widget-content fc-day29"><div><div class="fc-day-number">28</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td><td class="fc-tue fc-widget-content fc-day30"><div><div class="fc-day-number">29</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td><td class="fc-wed fc-widget-content fc-day31"><div><div class="fc-day-number">30</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td><td class="fc-thu fc-widget-content fc-day32"><div><div class="fc-day-number">31</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td><td class="fc-fri fc-widget-content fc-day33 fc-other-month"><div><div class="fc-day-number">1</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td><td class="fc-sat fc-widget-content fc-day34 fc-last fc-other-month"><div><div class="fc-day-number">2</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td></tr><tr class="fc-week5 fc-last"><td class="fc-sun fc-widget-content fc-day35 fc-first fc-other-month"><div style="min-height: 113px;"><div class="fc-day-number">3</div><div class="fc-day-content"><div style="position: relative; height: 0px;">&nbsp;</div></div></div></td><td class="fc-mon fc-widget-content fc-day36 fc-other-month"><div><div class="fc-day-number">4</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td><td class="fc-tue fc-widget-content fc-day37 fc-other-month"><div><div class="fc-day-number">5</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td><td class="fc-wed fc-widget-content fc-day38 fc-other-month"><div><div class="fc-day-number">6</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td><td class="fc-thu fc-widget-content fc-day39 fc-other-month"><div><div class="fc-day-number">7</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td><td class="fc-fri fc-widget-content fc-day40 fc-other-month"><div><div class="fc-day-number">8</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td><td class="fc-sat fc-widget-content fc-day41 fc-last fc-other-month"><div><div class="fc-day-number">9</div><div class="fc-day-content"><div style="position:relative">&nbsp;</div></div></div></td></tr></tbody></table><div style="position:absolute;z-index:8;top:0;left:0"></div></div></div></div>
+
+
+        <div id="ContentPlaceHolder1_jsonDiv"></div>
+        <input name="ctl00$ContentPlaceHolder1$hdClient" type="hidden" id="ContentPlaceHolder1_hdClient" style="">
+    </div>
+			 
+				</div>
+		</div>
+			
+				<a id="ContentPlaceHolder1_LinkButton1" href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$LinkButton1','')"></a>
+	<a id="ContentPlaceHolder1_LinkButton2" href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$LinkButton2','')"></a>
+			
+		   <div id="divSession" class="ui-dialog ui-widget ui-widget-content  " style="outline: 0px none; height: auto; width: 600px; display: none; position: fixed; z-index: 100001; left: 742.5px; top: 450px;">
+		   <div class="ui-dialog-titlebar ui-widget-header  ui-helper-clearfix">
+<span id="ui-dialog-title-formDialog" class="ui-dialog-title">Session</span>
+<a href="#" id="ContentPlaceHolder1_close" class="ui-dialog-titlebar-close ui-corner-all" role="button"><span class="ui-icon ui-icon-closethick">close</span>
+</a>
+</div>
+			   <div id="ContentPlaceHolder1_UpdatePanel2">  
+			   <div id="ContentPlaceHolder1_formDialog" class="dialog">
+				   <div class="widget" style="margin-top:-5px">
+					   
+					   
+					  
+					   
+					   
+					   
+<style type="text/css">
+
+	.bBlack
+	{}
+</style>
+<script type="text/javascript">
+	function Confirm() {
+		var confirm_value = document.createElement("INPUT");
+		confirm_value.type = "hidden";
+		confirm_value.name = "confirm_value";
+		if (confirm("Do you want to delete data?")) {
+			confirm_value.value = "Yes";
+			$find('ctl00_LinkButton11_ModalPopupExtender').hide();
+		} else {
+			confirm_value.value = "No";
+			$find('ctl00_LinkButton11_ModalPopupExtender').hide();
+		}
+		document.forms['form11'].appendChild(confirm_value);
+	}
+	</script>
+<div class="fluid">
+	<div class="widget" style="margin-top: -5px">
+		<div class="whead">
+			<h6>
+				<label>
+					<span id="ContentPlaceHolder1_AddSession21_lblCourseName">Label</span></label>
+				<label>
+					<span id="ContentPlaceHolder1_AddSession21_lblDate">Label</span></label>
+			</h6>
+			<div class="clear">
+			</div>
+		</div>
+		
+	</div>
+</div>
+<script language="javascript" type="text/javascript">
+	//Sys.WebForms.PageRequestManager.getInstance().add_pageLoaded(alert("test"));
+	//Sys.WebForms.PageRequestManager.getInstance().add_pageLoaded(InitCss);
+	//                     InitCss();
+	// alert("ddd");
+	// Init();
+   // Sys.WebForms.PageRequestManager.getInstance().add_pageLoaded(Init);
+	 InitCss();
+	</script>
+<input type="hidden" name="ctl00$ContentPlaceHolder1$AddSession21$hfSessionID" id="ContentPlaceHolder1_AddSession21_hfSessionID" value="0" style="">
+<input type="hidden" name="ctl00$ContentPlaceHolder1$AddSession21$hfPlatformIntakeID" id="ContentPlaceHolder1_AddSession21_hfPlatformIntakeID" style="">
+
+					   
+					   
+				   </div>
+				   
+			   </div>
+			   </div>
+				</div>
+	
+				 <script language="javascript" type="text/javascript">
+//                     function initall() {
+//                     
+//                      Init();
+//                         InitCss();
+//                        
+//                     };
+					 Sys.WebForms.PageRequestManager.getInstance().add_pageLoaded(InitCss);
+					
+				  Sys.WebForms.PageRequestManager.getInstance().add_pageLoaded(Init);
+					 //function deleteSessiton(e) {
+					 //    alert(e)
+					 //    event.stopPropagation();
+					 //    $('#calendar').fullCalendar('refetchEvents');
+					 //} 
+					 function filterSesstion(color) {
+					//	 $('.fc-event').show();
+                         $('.fc-event').filter(function () {
+                             return $(this).css('background-color') != color;
+                         }).toggle();
+					 }
+                     function clearFilter() {
+                         $('.fc-event').show();
+					 }
+                     //$(function () {
+                     //    // Declare a proxy to reference the hub. 
+                     //    var chat = $.connection.chatHub;
+                     //    // Create a function that the hub can call to broadcast messages.
+                     //    chat.client.broadcastMessage = function (name, message) {
+                     //        // Html encode display name and message. 
+                     //        var encodedName = $('<div />').text(name).html();
+                     //        var encodedMsg = $('<div />').text(message).html();
+                     //        // Add the message to the page. 
+                     //        $('#discussion').append('<li><strong>' + encodedName
+                     //            + '</strong>:&nbsp;&nbsp;' + encodedMsg + '</li>');
+                     //    };
+                     //    // Get the user name and store it to prepend to messages.
+                     //    $('#displayname').val(prompt('Enter your name:', ''));
+                     //    // Set initial focus to message input box.  
+                     //    $('#message').focus();
+                     //    // Start the connection.
+                     //    $.connection.hub.start().done(function () {
+                     //        $('#sendmessage').click(function () {
+                     //            // Call the Send method on the hub. 
+                     //            chat.server.send($('#displayname').val(), $('#message').val());
+                     //            // Clear text box and reset focus for next comment. 
+                     //            $('#message').val('').focus();
+                     //        });
+                     //    });
+                     //});
+                 </script>
+	 
+   
+  
+   
+   
+   
+  
+   
+   
+   
+  
+   
+   
+   
+  
+   
+
+		<div id="ctl00_LinkButton11_ModalPopupExtender_backgroundElement" style="display: none; position: fixed; left: 0px; top: 0px; z-index: 10000; width: 1485px; height: 1277px;"></div></fieldset>
+		
+
+<script type="text/javascript">
+//<![CDATA[
+Sys.Application.add_init(function() {
+    $create(Sys.Extended.UI.ModalPopupBehavior, {"CancelControlID":"ContentPlaceHolder1_close","PopupControlID":"divSession","dynamicServicePath":"/ManagementSystem/Schedule/Default.aspx","id":"ctl00_LinkButton11_ModalPopupExtender"}, null, null, $get("ContentPlaceHolder1_LinkButton1"));
+});
+//]]>
+</script>
+<span style="display: none !important;"><input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="ctl00$ContentPlaceHolder1$DDLTrack" style=""></span><span style="display: none !important;"><input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" style=""></span><span style="display: none !important;"><input type="hidden" name="__LASTFOCUS" id="__LASTFOCUS" value="" style=""></span><span style="display: none !important;"><input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" style=""></span><span style="display: none !important;"><input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="89D76171" style=""></span><span style="display: none !important;"><input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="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" style=""></span><span style="display: none !important;"><input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="" style=""></span></form>
+	</div>
+	</div>
+	<!-- Content ends --> 
+  
+	 <div style="margin: 0px auto; text-align:center; font-weight: bold;"><span>Information Technology Institute © 1993 - 2026 </span></div>  
+
+<div id="fancybox-tmp"></div><div id="fancybox-loading"><div></div></div><div id="fancybox-overlay"></div><div id="fancybox-wrap"><div id="fancybox-outer"><div class="fancybox-bg" id="fancybox-bg-n"></div><div class="fancybox-bg" id="fancybox-bg-ne"></div><div class="fancybox-bg" id="fancybox-bg-e"></div><div class="fancybox-bg" id="fancybox-bg-se"></div><div class="fancybox-bg" id="fancybox-bg-s"></div><div class="fancybox-bg" id="fancybox-bg-sw"></div><div class="fancybox-bg" id="fancybox-bg-w"></div><div class="fancybox-bg" id="fancybox-bg-nw"></div><div id="fancybox-content"></div><a id="fancybox-close"></a><div id="fancybox-title"></div><a href="javascript:;" id="fancybox-left"><span class="fancy-ico" id="fancybox-left-ico"></span></a><a href="javascript:;" id="fancybox-right"><span class="fancy-ico" id="fancybox-right-ico"></span></a></div></div></body></html>
